@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blade &amp; Brush — Barber Shop</title>
+<style>
+  :root{--ink:#17130f;--cream:#f4ece0;--brass:#c89b4a;--muted:#8a7d6c;--card:#211b16}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter Display",system-ui,sans-serif;background:var(--ink);color:var(--cream)}
+  .serif{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:26px 44px;position:sticky;top:0;background:rgba(23,19,15,.92);backdrop-filter:blur(8px);z-index:5}
+  .logo{font-weight:900;font-size:26px;letter-spacing:.5px}
+  .logo span{color:var(--brass)}
+  nav a{color:var(--cream);text-decoration:none;font-weight:700;font-size:17px;margin-left:26px;opacity:.85}
+  .btn{display:inline-block;background:var(--brass);color:var(--ink);font-weight:900;border:none;border-radius:999px;padding:16px 30px;font-size:19px;cursor:pointer;text-decoration:none}
+  .hero{padding:70px 44px 80px;position:relative;overflow:hidden}
+  .pole{position:absolute;right:60px;top:40px;width:70px;height:300px;border-radius:40px;border:6px solid var(--cream);
+    background:repeating-linear-gradient(-45deg,#c0392b 0 22px,#f4ece0 22px 44px,#2c5aa0 44px 66px,#f4ece0 66px 88px);
+    background-size:100% 250px;animation:spin 2.2s linear infinite}
+  @keyframes spin{to{background-position:0 250px}}
+  .kicker{color:var(--brass);font-weight:800;letter-spacing:3px;font-size:15px;text-transform:uppercase}
+  h1{font-size:86px;line-height:.95;font-weight:900;margin:18px 0 22px;max-width:640px}
+  h1 .serif{color:var(--brass);font-weight:600}
+  .lead{font-size:22px;color:#d8cbb8;max-width:520px;line-height:1.4;margin-bottom:34px}
+  .stats{display:flex;gap:40px;margin-top:44px}
+  .stats b{display:block;font-size:34px;font-weight:900}.stats small{color:var(--muted);font-size:15px;font-weight:700}
+  section{padding:70px 44px}
+  h2{font-size:56px;font-weight:900;margin-bottom:30px}
+  h2 .serif{color:var(--brass)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .svc{background:var(--card);border:1px solid #3a3128;border-radius:22px;padding:26px 26px;display:flex;justify-content:space-between;align-items:center;transition:.25s}
+  .svc h3{font-size:24px;font-weight:800}.svc p{color:var(--muted);font-size:16px;margin-top:6px;font-weight:600}
+  .price{font-size:30px;font-weight:900;color:var(--brass)}
+  .book{background:var(--cream);color:var(--ink);border-radius:36px;margin:0 28px 60px;padding:54px 40px}
+  .book h2 .serif{color:#a87a2c}
+  .step{font-weight:900;font-size:15px;letter-spacing:2px;color:#a2937f;text-transform:uppercase;margin:22px 0 12px}
+  .pills{display:flex;flex-wrap:wrap;gap:12px}
+  .pill{border:3px solid var(--ink);border-radius:999px;padding:12px 22px;font-weight:800;font-size:18px;background:#fff;cursor:pointer;transition:.18s}
+  .pill.on{background:var(--ink);color:var(--cream);transform:scale(1.05)}
+  .pill.off{opacity:.3;text-decoration:line-through;cursor:default}
+  .summary{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:24px;border-top:3px dashed #cdbfa9}
+  .summary .total{font-size:30px;font-weight:900}
+  .book .btn{background:var(--ink);color:var(--cream)}
+  .book .btn:disabled{opacity:.35}
+  .done{display:none;text-align:center;padding:40px 0 10px}
+  .done .tick{width:110px;height:110px;border-radius:50%;background:#2eaa50;color:#fff;font-size:64px;font-weight:900;display:grid;place-items:center;margin:0 auto 20px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pop{from{transform:scale(0)}}
+  .done h3{font-size:40px;font-weight:900}.done p{font-size:20px;color:#6d604f;margin-top:8px;font-weight:600}
+  footer{padding:40px 44px 70px;display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:17px}
+  footer b{color:var(--cream);display:block;font-size:20px;margin-bottom:6px}
+  .rise{opacity:0;transform:translateY(40px);animation:rise .7s cubic-bezier(.2,.9,.3,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="rise" style="animation-delay:.0s">
+  <div class="logo">BLADE <span>&amp;</span> BRUSH</div>
+  <div><a href="#services">Services</a><a href="#book">Book</a><a href="#visit">Visit</a></div>
+</nav>
+
+<header class="hero">
+  <div class="pole rise" style="animation-delay:.35s"></div>
+  <div class="kicker rise" style="animation-delay:.1s">Barber shop · Est. 2026</div>
+  <h1 class="rise" style="animation-delay:.2s">Sharp cuts.<br><span class="serif">zero</span> waiting.</h1>
+  <p class="lead rise" style="animation-delay:.3s">Book your chair online in 20 seconds. Walk in, sit down, walk out sharper.</p>
+  <a class="btn rise" style="animation-delay:.4s" href="#book">Book a cut →</a>
+  <div class="stats rise" style="animation-delay:.5s">
+    <div><b>30 min</b><small>avg. cut</small></div>
+    <div><b>6 days</b><small>open a week</small></div>
+    <div><b>3 chairs</b><small>no waiting</small></div>
+  </div>
+</header>
+
+<section id="services">
+  <h2>Services &amp; <span class="serif">prices</span></h2>
+  <div class="grid" id="svcs"></div>
+</section>
+
+<div class="book" id="book">
+  <h2>Book your <span class="serif">chair</span></h2>
+  <div id="form">
+    <div class="step">1 · Service</div><div class="pills" id="pSvc"></div>
+    <div class="step">2 · Day</div><div class="pills" id="pDay"></div>
+    <div class="step">3 · Time</div><div class="pills" id="pTime"></div>
+    <div class="summary"><div class="total" id="total">Pick a service</div><button class="btn" id="confirm" disabled>Confirm booking</button></div>
+  </div>
+  <div class="done" id="done"><div class="tick">✓</div><h3>You're booked!</h3><p id="doneTxt"></p></div>
+</div>
+
+<footer id="visit">
+  <div><b>Visit us</b>Mon–Sat · 9:00–19:00</div>
+  <div style="text-align:right"><b>Blade &amp; Brush</b>Walk-ins welcome</div>
+</footer>
+
+<script>
+const SERVICES = [
+  ['Classic cut', 'Scissors & clipper, styled', 15],
+  ['Skin fade', 'Seamless fade to the skin', 18],
+  ['Beard trim', 'Shape, line-up, hot towel', 10],
+  ['Cut + beard', 'The full works', 25],
+  ['Kids cut', 'Under 12', 12],
+  ['Hot towel shave', 'Straight razor, old school', 16],
+];
+const DAYS = ['Mon 8', 'Tue 9', 'Wed 10', 'Thu 11', 'Fri 12', 'Sat 13'];
+const TIMES = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30'];
+const TAKEN = { 'Fri 12': ['11:30', '16:00'], 'Sat 13': ['10:00', '13:00', '17:30'] };
+const pick = { svc: null, day: null, time: null };
+
+document.getElementById('svcs').innerHTML = SERVICES.map(([n, d, p]) =>
+  `<div class="svc"><div><h3>${n}</h3><p>${d}</p></div><div class="price">€${p}</div></div>`).join('');
+
+function pills(el, items, key, isOff = () => false){
+  el.innerHTML = '';
+  items.forEach(v => {
+    const b = document.createElement('div'); b.className = 'pill' + (isOff(v) ? ' off' : '') + (pick[key] === v ? ' on' : '');
+    b.textContent = key === 'svc' ? `${v} · €${SERVICES.find(s => s[0] === v)[2]}` : v; b.dataset.v = v;
+    b.onclick = () => { if (isOff(v)) return; pick[key] = v; if (key === 'day') pick.time = null; render(); };
+    el.appendChild(b);
+  });
+}
+function render(){
+  pills(document.getElementById('pSvc'), SERVICES.map(s => s[0]).slice(0, 4), 'svc');
+  pills(document.getElementById('pDay'), DAYS, 'day');
+  pills(document.getElementById('pTime'), TIMES, 'time', t => (TAKEN[pick.day] || []).includes(t));
+  const s = SERVICES.find(x => x[0] === pick.svc);
+  document.getElementById('total').textContent = s ? `${s[0]} · €${s[2]}` : 'Pick a service';
+  document.getElementById('confirm').disabled = !(pick.svc && pick.day && pick.time);
+}
+document.getElementById('confirm').onclick = () => {
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+  document.getElementById('doneTxt').textContent = `${pick.svc} · ${pick.day} at ${pick.time}. See you in the chair.`;
+};
+render();
+</script>
+</body>
+</html>
