@@ -68,7 +68,7 @@
 <div id="n_conf" style="background:#e5e5ea;border-radius:20px;padding:14px;margin-top:14px;font-size:16px;font-weight:600;opacity:0">You're confirmed ✓ See you in the chair.</div><div id="n_key" style="position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px"><div id="n_ybtn" style="flex:1;background:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:900;font-size:20px">Y</div><div style="flex:1;background:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:900;font-size:20px">N</div></div></div></div></div></main></div>
 
 <!-- 3 CUT PICKER -->
-<div class="app" id="s3"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>03</b>Cut picker</div><div class="nav">Styles</div></aside>
+<div class="app" id="s3"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>04</b>Cut picker</div><div class="nav">Styles</div></aside>
 <main><div class="kick">Which cut do you want?</div><h1>Tap it. <span class="serif">Show it.</span></h1>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
 <script>
@@ -77,7 +77,7 @@ document.write(cuts.map(([n,d,on],i)=>`<div class="card" id="c${i}" style="trans
 </script></div></main></div>
 
 <!-- 4 PRICE MENU -->
-<div class="app" id="s4"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>04</b>Price menu</div><div class="nav">QR code</div></aside>
+<div class="app" id="s4"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>05</b>Price menu</div><div class="nav">QR code</div></aside>
 <main><div class="kick">Scan the QR</div><h1>Prices that <span class="serif">sell.</span></h1>
 <div class="row"><div class="card grow"><table>
 <tr><td>Classic cut</td><td class="muted">30 min</td><td class="r" style="font-size:22px;font-weight:900">€15</td></tr>
@@ -90,7 +90,7 @@ document.write(cuts.map(([n,d,on],i)=>`<div class="card" id="c${i}" style="trans
 <script>{const c=document.getElementById('qr').getContext('2d');let s=7;const r=()=>((s=s*16807%2147483647)/2147483647);c.fillStyle='#17130f';for(let y=0;y<25;y++)for(let x=0;x<25;x++){const f=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);if(f){const fx=x<7?0:18,fy=y<7?0:18,ix=x-fx,iy=y-fy;if(ix==0||iy==0||ix==6||iy==6||(ix>1&&ix<5&&iy>1&&iy<5))c.fillRect(x*8,y*8,8,8)}else if(r()>.5)c.fillRect(x*8,y*8,8,8)}}</script></main></div>
 
 <!-- 5 QUEUE -->
-<div class="app" id="s5"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>05</b>Walk-in queue</div><div class="nav">Screen</div></aside>
+<div class="app" id="s5"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>06</b>Walk-in queue</div><div class="nav">Screen</div></aside>
 <main><div class="kick">Live on the shop TV</div><h1>Nobody asks <span class="serif">"how long?"</span></h1>
 <div class="row"><div class="card" style="width:330px;background:var(--ink);color:#fff;text-align:center;padding:34px"><div style="font-size:16px;font-weight:800;letter-spacing:2px;opacity:.6">YOU'RE</div><div id="q_num" style="font-size:150px;font-weight:900;line-height:1">#4</div><div id="q_min" style="font-size:34px;font-weight:900;color:var(--brass)">≈ 40 min</div><div class="bar" style="margin-top:22px;background:#3a312a"><i style="width:40%"></i></div></div>
 <div class="card grow"><table>
@@ -100,7 +100,7 @@ document.write(cuts.map(([n,d,on],i)=>`<div class="card" id="c${i}" style="trans
 <tr><td style="font-size:22px">4</td><td>Dani</td><td class="r muted">~40 min</td></tr></table><div class="btn" id="q_btn" style="margin-top:22px">✓ Marco done · next</div></div></div></main></div>
 
 <!-- 6 TIP -->
-<div class="app" id="s6"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>06</b>Tip jar</div><div class="nav">Payouts</div></aside>
+<div class="app" id="s6"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>07</b>Tip jar</div><div class="nav">Payouts</div></aside>
 <main><div class="kick">QR at the mirror</div><h1>Tips, <span class="serif">no cash.</span></h1>
 <div class="row"><div class="card grow"><div style="font-size:22px;font-weight:900;margin-bottom:18px">Tip Marco for your skin fade</div>
 <div class="row"><div class="card grow" style="text-align:center;font-size:38px;font-weight:900">€2</div><div class="card grow" id="t5" style="text-align:center;font-size:38px;font-weight:900">€5</div><div class="card grow" style="text-align:center;font-size:38px;font-weight:900">€10</div></div>
@@ -108,13 +108,13 @@ document.write(cuts.map(([n,d,on],i)=>`<div class="card" id="c${i}" style="trans
 <div class="card" style="width:270px"><div class="kick">This week</div><div style="font-size:52px;font-weight:900;margin:6px 0">€86</div><div class="muted">in tips · example</div><div class="bar" style="margin-top:18px"><i style="width:72%"></i></div></div></div></main></div>
 
 <!-- 7 REVIEW -->
-<div class="app" id="s7"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>07</b>Reviews</div><div class="nav">Feedback</div></aside>
+<div class="app" id="s7"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>08</b>Reviews</div><div class="nav">Feedback</div></aside>
 <main><div class="kick">After every cut</div><h1>How was your <span class="serif">cut?</span></h1>
 <div class="row"><div class="card grow" style="text-align:center;padding:36px"><div id="r_stars" style="font-size:64px;letter-spacing:4px;white-space:nowrap"><span id="r0" style="color:#e3d9cb;display:inline-block">★</span><span id="r1" style="color:#e3d9cb;display:inline-block">★</span><span id="r2" style="color:#e3d9cb;display:inline-block">★</span><span id="r3" style="color:#e3d9cb;display:inline-block">★</span><span id="r4" style="color:#e3d9cb;display:inline-block">★</span></div><div style="font-size:22px;font-weight:800;margin:16px 0 24px">Loved it? Tell Google in one tap.</div><div class="btn" id="r_btn" style="font-size:20px;opacity:.25">Post on Google →</div></div>
 <div class="card" style="width:300px"><div class="kick">Routing</div><div style="margin-top:16px;font-weight:800;font-size:18px">★★★★★ / ★★★★</div><div class="muted" style="margin-bottom:16px">→ Google review page</div><div style="font-weight:800;font-size:18px">★★★ or less</div><div class="muted">→ private message to you</div></div></div></main></div>
 
 <!-- 8 MONEY -->
-<div class="app" id="s8"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>08</b>Money</div><div class="nav">Cuts</div></aside>
+<div class="app" id="s8"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>03</b>Money</div><div class="nav">Cuts</div></aside>
 <main><div class="kick">This week · example data</div><h1>Know what you <span class="serif">made.</span></h1>
 <div class="row"><div class="card grow"><div style="display:flex;align-items:flex-end;gap:22px;height:300px;padding-top:10px">
 <script>document.write([['Mon',6],['Tue',9],['Wed',7],['Thu',11],['Fri',14],['Sat',12]].map(([d,v],i)=>`<div style="flex:1;text-align:center"><div style="font-weight:900;margin-bottom:6px">€${v*18}</div><div class="mbar" data-h="${v*18}" style="height:${v*18}px;border-radius:12px;background:${i==4?'var(--red)':'var(--ink)'}"></div><div class="muted" style="margin-top:8px">${d}</div></div>`).join(''))</script></div></div>

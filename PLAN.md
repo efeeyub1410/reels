@@ -12,17 +12,17 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 | 0 | Series trailer: "8 things to build for your barbershop with Claude" (list format of reference #5) | "Barbers: I'm building 8 tools for your shop. One a day." | scheduled 2026-12-08 20:00 |
 | 1 | Digital loyalty card (stamps, every 10th cut free, save to home screen) | "Barbers: your customers lose your paper stamp cards." — a paper card tears on frame 0 | todo |
 | 2 | No-show fixer: booking page with reminder + confirm/cancel | "Empty chair. Again. They didn't show up." | todo |
-| 3 | "What cut do I want?" style picker (fade, taper, crop…) | "Clients can never explain what cut they want." | todo |
-| 4 | Price list on a QR code, with add-ons | "Your price list is a blurry photo on the wall." | todo |
-| 5 | Walk-in queue screen ("You're #3, ~25 min") | "Walk-ins keep asking 'how long?'" | todo |
-| 6 | Tip page on a QR code at the mirror | "Nobody carries cash anymore — so no tips." | todo |
-| 7 | Review booster (5★ → Google, lower → private feedback) | "Happy customers never leave reviews." | todo |
-| 8 | Weekly earnings tracker for barbers | "Barbers: do you actually know what you made this week?" | todo |
+| 3 | Weekly earnings tracker for barbers | "Barbers: do you actually know what you made this week?" | todo |
+| 4 | "What cut do I want?" style picker (fade, taper, crop…) | "Clients can never explain what cut they want." | todo |
+| 5 | Price list on a QR code, with add-ons | "Your price list is a blurry photo on the wall." | todo |
+| 6 | Walk-in queue screen ("You're #3, ~25 min") | "Walk-ins keep asking 'how long?'" | todo |
+| 7 | Tip page on a QR code at the mirror | "Nobody carries cash anymore — so no tips." | todo |
+| 8 | Review booster (5★ → Google, lower → private feedback) | "Happy customers never leave reviews." | todo |
 
 After day 8: continue "You asked, Claude built it" with viewer ideas (comments with BUILD), or a new series.
 
 ## Posted log
-- 2026-12-08 — Series trailer (8 tools, one a day) — format: single narrator (Liam) — videos/2026-12-08-series-trailer-v11.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
+- 2026-12-08 — Series trailer (8 tools, one a day) — format: single narrator (Liam) — videos/2026-12-08-series-trailer-v12.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
 
 ## The hook (first 3 seconds) — the most important part of every reel
@@ -46,12 +46,12 @@ Hook storyboards for the series (starting points; improve if a stronger idea com
 |---|---|---|---|
 | 1 | A paper stamp card with 7/10 stamps fills the frame, wobbling | It rips in half; the phone loyalty card slams in with the 8th stamp thudding on | "Barbers: your customers lose your paper stamp cards." |
 | 2 | Empty barber chair spinning slowly, clock ticking fast | A red "NO-SHOW" stamp slams onto the frame | "Empty chair. Again. They didn't show up." |
-| 3 | Customer photo with 5 hairstyle labels flashing over the head | Labels collapse into one "SKIN FADE ✓" chip | "Your clients can never explain the cut they want." |
-| 4 | A blurry, crooked price photo taped to a wall | It peels off and falls; a crisp QR menu flips in | "Your price list is a blurry photo on the wall." |
-| 5 | A crowd of "how long?" speech bubbles popping in | A big "#3 · 25 MIN" counter races and locks | "Walk-ins keep asking you: how long?" |
-| 6 | An empty tip jar, a coin spinning and falling over | A QR tip card stamps onto the mirror, tip counter jumps | "Nobody carries cash anymore. So no tips." |
-| 7 | Google rating stuck at 3 reviews, star blinking | Stars race up, the counter rolls 3 → 47 (shown as a demo, not a real shop's numbers) | "Your happy customers never leave reviews." |
-| 8 | A pile of crumpled receipts and a calculator flashing ERROR | Receipts fly into a clean weekly chart, total locks | "Barbers: do you actually know what you made this week?" |
+| 3 | A pile of crumpled receipts and a calculator flashing ERROR | Receipts fly into a clean weekly chart, total locks | "Barbers: do you actually know what you made this week?" |
+| 4 | Customer photo with 5 hairstyle labels flashing over the head | Labels collapse into one "SKIN FADE ✓" chip | "Your clients can never explain the cut they want." |
+| 5 | A blurry, crooked price photo taped to a wall | It peels off and falls; a crisp QR menu flips in | "Your price list is a blurry photo on the wall." |
+| 6 | A crowd of "how long?" speech bubbles popping in | A big "#3 · 25 MIN" counter races and locks | "Walk-ins keep asking you: how long?" |
+| 7 | An empty tip jar, a coin spinning and falling over | A QR tip card stamps onto the mirror, tip counter jumps | "Nobody carries cash anymore. So no tips." |
+| 8 | Google rating stuck at 3 reviews, star blinking | Stars race up, the counter rolls 3 → 47 (shown as a demo, not a real shop's numbers) | "Your happy customers never leave reviews." |
 
 ## Rules
 - **One reel per day.** If the posted log already has an entry for today's date, do not make another reel that day.

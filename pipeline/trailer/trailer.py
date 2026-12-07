@@ -129,12 +129,12 @@ def c_money():
 ITEMS = [
     ('LOYALTY', 'card', 'Every 10th cut free. Lives on their phone, not in their wallet.', c_loyalty),
     ('NO-SHOW', 'fixer', 'Reminds every booking. Empty chairs get filled.', c_noshow),
+    ('MONEY', 'tracker', 'Know exactly what you made this week.', c_money),
     ('CUT', 'picker', 'Clients tap the cut they want. No more guessing.', c_picker),
     ('PRICE', 'menu', 'Your prices on a QR code. Add-ons sell themselves.', c_menu),
     ('WALK-IN', 'queue', '"You\'re #3, about 25 min." Live on a screen.', c_queue),
     ('TIP', 'jar', 'A QR at the mirror. Tips without cash.', c_tip),
     ('REVIEW', 'booster', 'Happy clients go to Google. Unhappy ones talk to you.', c_review),
-    ('MONEY', 'tracker', 'Know exactly what you made this week.', c_money),
 ]
 CARDS = [it[3]() for it in ITEMS]
 
@@ -249,9 +249,10 @@ def _persp_coeffs(src, dst):
         A.append([x, y, 1, 0, 0, 0, -X * x, -X * y]); A.append([0, 0, 0, x, y, 1, -Y * x, -Y * y]); B += [X, Y]
     return np.linalg.solve(np.array(A, float), np.array(B, float)).tolist()
 
+ORDER = [1, 2, 8, 3, 4, 5, 6, 7]   # clip folder for each list position (money tracker is #3)
 def clip_frame(k, lt):
     i = max(0, min(52, int(lt * 30)))
-    return Image.open(f'{ROOT}/clips/{k + 1}/{i:03d}.jpg').convert('RGBA').crop((0, 0, 2200, 1140))
+    return Image.open(f'{ROOT}/clips/{ORDER[k]}/{i:03d}.jpg').convert('RGBA').crop((0, 0, 2200, 1140))
 
 def shot_card(k, lt, W_=960, tilt=0.0, zoom=1.0, pan=0.0, src=None):
     """Recorded clip of tool k (a real tap) inside a rounded frame; zoom/pan move the view gently."""
@@ -348,7 +349,7 @@ def base_frame(t):
         draw_pole(img, t)
         draw_scissors(img, t)
         # cards flash through fast while the claim builds
-        segs = [(7, 1.4), (0, 1.0), (1, 1.0)]       # money tracker first and longest
+        segs = [(0, 1.13), (1, 1.13), (2, 1.14)]    # loyalty, no-show, money tracker
         acc = 0.0
         for k, dur in segs:
             if t < acc + dur or k == segs[-1][0]: break
