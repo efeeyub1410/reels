@@ -27,6 +27,7 @@ Fonts used: Inter Display (Bold/Black), Lora Italic, DejaVu Sans Mono (already i
    - On screen: barber lines appear as "you" chat bubbles (cream, bottom-left), Claude lines type into a Claude box; keep captions word-synced using the timestamps.
    - Mix: music bed at ~0.5 under the voices (duck while anyone talks), light whooshes on cuts, loudness ~-15 LUFS.
 4. **Compose**: copy `compose.py`, change the captions, PROMPT, labels, TAGS, chips/stamps, and set `SCENES` durations so each scene is ≥ its VO line + 0.3 s. Draw stills first (`python3 compose.py <workdir> still:s1:0.1 still:s3:5`) and look at them; then render (`python3 compose.py <workdir>`).
+4b. **Transitions**: never hard-cut to an empty frame. Crossfade ~0.2 s at every scene change (blend the last frame of the old scene with the new one), and slide/fade text in at a fixed font size — never animate font size frame by frame (it jitters).
 5. **Mix**: set `starts` in `mix.py` to the scene start times (+0.15 s), run it, then concat scenes + `vo/mix.wav` with ffmpeg (`-c:v copy`).
 6. **Publish**: copy the mp4 to `videos/YYYY-MM-DD-<slug>.mp4`, commit, push to `main`. Public URL:
    `https://raw.githubusercontent.com/efeeyub1410/reels/main/videos/<file>.mp4`
