@@ -249,9 +249,13 @@ def _persp_coeffs(src, dst):
         A.append([x, y, 1, 0, 0, 0, -X * x, -X * y]); A.append([0, 0, 0, x, y, 1, -Y * x, -Y * y]); B += [X, Y]
     return np.linalg.solve(np.array(A, float), np.array(B, float)).tolist()
 
-def shot_card(k, lt, W_=960, tilt=0.0, zoom=1.0, pan=0.0):
-    """Screenshot k inside a rounded frame; zoom/pan move the view inside the frame (Ken Burns)."""
-    src = SHOTS[k]; H_ = int(W_ * src.height / src.width)
+def clip_frame(k, lt):
+    i = max(0, min(52, int(lt * 30)))
+    return Image.open(f'{ROOT}/clips/{k + 1}/{i:03d}.jpg').convert('RGBA').crop((0, 0, 2200, 1140))
+
+def shot_card(k, lt, W_=960, tilt=0.0, zoom=1.0, pan=0.0, src=None):
+    """Recorded clip of tool k (a real tap) inside a rounded frame; zoom/pan move the view gently."""
+    src = src if src is not None else clip_frame(k, lt); H_ = int(W_ * src.height / src.width)
     vw, vh = src.width / zoom, src.height / zoom
     x0 = (src.width - vw) * (0.5 + pan * 0.5); y0 = (src.height - vh) * 0.35
     view = src.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((W_, H_), Image.LANCZOS)
@@ -345,7 +349,7 @@ def base_frame(t):
         draw_scissors(img, t)
         # cards flash through fast while the claim builds
         k = int(t / 0.2) % 8
-        hc = shot_card(k, t, W_=880, tilt=[-.3, .3, -.2, .25, -.3, .2, -.25, .3][k], zoom=1.04)
+        hc = shot_card(k, t, W_=880, src=clip_frame(k, 1.7), tilt=[-.3, .3, -.2, .25, -.3, .2, -.25, .3][k], zoom=1.04)
         place_shot(img, hc, W / 2, 1180)
         d = ImageDraw.Draw(img)
         s = back(t / 0.25)
@@ -368,8 +372,8 @@ def base_frame(t):
         x_in = W / 2 + (1 - e) * 900
         speed = (1 - ease((lt + 1 / FPS) / 0.42)) - (1 - e)
         tilt = (1 - e) * 0.9 + 0.12 * math.sin(lt * 1.3)  # settles to a gentle float
-        zoom = 1.0 + 0.10 * (lt / PER)                   # slow push-in
-        pan = -0.6 + 1.2 * (lt / PER)                    # slow pan across the screen
+        zoom = 1.0 + 0.05 * (lt / PER)                   # slow push-in
+        pan = -0.15 + 0.3 * (lt / PER)                   # gentle drift
         out = ease((lt - (PER - 0.22)) / 0.22)
         card = shot_card(k, lt, W_=880, tilt=tilt, zoom=zoom, pan=pan)
         place_shot(img, card, x_in - 40 - out * 300, 700 + math.sin(lt * 2) * 6, blur=abs(speed) * 900 + out * 10, alpha=1 - out * 0.9)
