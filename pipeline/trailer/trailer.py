@@ -348,8 +348,13 @@ def base_frame(t):
         draw_pole(img, t)
         draw_scissors(img, t)
         # cards flash through fast while the claim builds
-        seg = HOOK / 3; si = min(2, int(t / seg)); k = [0, 1, 7][si]; st = t - si * seg
-        clip_t = 0.35 + (st / seg) * 1.3          # each clip sped up so its tap lands mid-segment
+        segs = [(7, 1.4), (0, 1.0), (1, 1.0)]       # money tracker first and longest
+        acc = 0.0
+        for k, dur in segs:
+            if t < acc + dur or k == segs[-1][0]: break
+            acc += dur
+        st = t - acc; seg = dur
+        clip_t = 0.35 + min(1, st / seg) * 1.3      # each clip sped up so its tap lands mid-segment
         hc = shot_card(k, clip_t, W_=880, src=clip_frame(k, clip_t), tilt=[-.3, .3, -.2, .25, -.3, .2, -.25, .3][k], zoom=1.04)
         place_shot(img, hc, W / 2 + 50, 1180)
         d = ImageDraw.Draw(img)

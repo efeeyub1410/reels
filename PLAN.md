@@ -22,7 +22,7 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 After day 8: continue "You asked, Claude built it" with viewer ideas (comments with BUILD), or a new series.
 
 ## Posted log
-- 2026-12-08 — Series trailer (8 tools, one a day) — format: single narrator (Liam) — videos/2026-12-08-series-trailer-v10.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
+- 2026-12-08 — Series trailer (8 tools, one a day) — format: single narrator (Liam) — videos/2026-12-08-series-trailer-v11.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
 
 ## The hook (first 3 seconds) — the most important part of every reel
