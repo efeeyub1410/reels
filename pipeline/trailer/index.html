@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Blade & Brush tools</title>
+<style>
+  :root{--ink:#17130f;--cream:#f4ece0;--paper:#fbf7f0;--brass:#c89b4a;--muted:#8a7d6c;--red:#e2483a;--green:#2eaa50;--line:#e5dacb}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1100px;height:780px;overflow:hidden}
+  body{font-family:"Inter Display",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+  .serif{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+  .app{display:none;height:100%}
+  .app.on{display:grid;grid-template-columns:230px 1fr}
+  aside{background:var(--ink);color:var(--cream);padding:30px 24px;display:flex;flex-direction:column;gap:6px}
+  .brand{font-weight:900;font-size:21px;letter-spacing:.5px;margin-bottom:26px}.brand span{color:var(--brass)}
+  .nav{padding:11px 14px;border-radius:12px;font-weight:700;font-size:16px;color:#cbbfae}
+  .nav.on{background:#2a231d;color:#fff}
+  .nav b{color:var(--brass);margin-right:8px}
+  main{padding:36px 44px;overflow:hidden}
+  .kick{font-size:13px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:44px;font-weight:900;line-height:1;margin:8px 0 24px}
+  h1 .serif{color:#a87a2c}
+  .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(60,40,20,.08)}
+  .row{display:flex;gap:18px}
+  .grow{flex:1}
+  .pill{display:inline-block;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px}
+  .btn{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:14px 24px;font-weight:900;font-size:17px}
+  .muted{color:var(--muted);font-weight:600}
+  /* 1 loyalty */
+  .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:20px 0}
+  .stamp{aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-size:34px}
+  .stamp.on{background:var(--ink);color:var(--cream)}
+  .stamp.free{border-color:var(--red);color:var(--red);font-weight:900;font-size:17px}
+  .phone{width:290px;background:var(--ink);border-radius:40px;padding:14px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+  .screen{background:var(--paper);border-radius:28px;padding:22px 18px;height:560px}
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:17px}
+  td{padding:14px 6px;border-bottom:1px solid var(--line);font-weight:700}
+  td.r{text-align:right}
+  .bar{height:12px;border-radius:6px;background:#efe6d8;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+</style>
+</head>
+<body>
+
+<!-- 1 LOYALTY -->
+<div class="app" id="s1"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>01</b>Loyalty</div><div class="nav">Clients</div><div class="nav">Rewards</div></aside>
+<main><div class="kick">Digital loyalty card</div><h1>Every 10th cut <span class="serif">free.</span></h1>
+<div class="row"><div class="card grow"><div class="row" style="justify-content:space-between;align-items:center"><div><div style="font-size:24px;font-weight:900">Marco P.</div><div class="muted">Member since Sep · Skin fade</div></div><div class="pill" style="background:#fde7e3;color:var(--red)">7 / 10</div></div>
+<div class="stamps"><div class="stamp on">✂</div><div class="stamp on">✂</div><div class="stamp on">✂</div><div class="stamp on">✂</div><div class="stamp on">✂</div><div class="stamp on">✂</div><div class="stamp on">✂</div><div class="stamp"></div><div class="stamp"></div><div class="stamp free">FREE</div></div>
+<div class="bar"><i style="width:70%"></i></div><div class="muted" style="margin-top:12px">3 more cuts until a free one</div><div style="margin-top:22px" class="btn">+ Add stamp</div></div>
+<div class="phone"><div class="screen"><div style="font-weight:900;font-size:18px">BLADE <span style="color:var(--brass)">&</span> BRUSH</div><div class="muted" style="font-size:14px;margin:4px 0 18px">Your card · saved to home screen</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+<div class="stamp on" style="font-size:18px;border-width:3px">✂</div><div class="stamp on" style="font-size:18px;border-width:3px">✂</div><div class="stamp on" style="font-size:18px;border-width:3px">✂</div><div class="stamp on" style="font-size:18px;border-width:3px">✂</div><div class="stamp on" style="font-size:18px;border-width:3px">✂</div><div class="stamp on" style="font-size:18px;border-width:3px">✂</div><div class="stamp on" style="font-size:18px;border-width:3px">✂</div><div class="stamp" style="border-width:3px"></div><div class="stamp" style="border-width:3px"></div><div class="stamp free" style="font-size:9px;border-width:3px">FREE</div></div>
+<div style="margin-top:26px;font-size:40px;font-weight:900">7<span class="muted" style="font-size:20px"> / 10 cuts</span></div><div class="muted" style="font-size:15px">Next free cut in 3 visits</div><div style="margin-top:24px;background:var(--ink);color:#fff;border-radius:16px;padding:16px;text-align:center;font-weight:900">Show at the chair</div></div></div></div></main></div>
+
+<!-- 2 NO-SHOW -->
+<div class="app" id="s2"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav">Today</div><div class="nav on"><b>02</b>Reminders</div><div class="nav">Bookings</div></aside>
+<main><div class="kick">No-show fixer</div><h1>Empty chairs, <span class="serif">filled.</span></h1>
+<div class="row"><div class="card grow"><table>
+<tr><td>10:00</td><td>Ivan · Classic cut</td><td class="r"><span class="pill" style="background:#e3f5e8;color:var(--green)">Confirmed ✓</span></td></tr>
+<tr><td>11:30</td><td>Marco · Skin fade</td><td class="r"><span class="pill" style="background:#e3f5e8;color:var(--green)">Confirmed ✓</span></td></tr>
+<tr><td>13:00</td><td>Dani · Cut + beard</td><td class="r"><span class="pill" style="background:#fde7e3;color:var(--red)">Cancelled</span></td></tr>
+<tr><td>13:00</td><td>Alex · Skin fade</td><td class="r"><span class="pill" style="background:#fff2d9;color:#a87a2c">Filled from waitlist</span></td></tr>
+<tr><td>14:30</td><td>Niki · Beard trim</td><td class="r"><span class="pill" style="background:#efe6d8;color:var(--muted)">Reminder sent</span></td></tr>
+<tr><td>16:00</td><td>Sam · Kids cut</td><td class="r"><span class="pill" style="background:#e3f5e8;color:var(--green)">Confirmed ✓</span></td></tr></table></div>
+<div class="phone" style="width:270px"><div class="screen" style="background:#f2f2f7;height:540px"><div class="muted" style="text-align:center;font-size:13px">Today 09:12</div>
+<div style="background:#e5e5ea;border-radius:20px;padding:14px;margin-top:14px;font-size:16px;font-weight:600">Hi Niki 👋 Beard trim tomorrow at 14:30 at Blade & Brush. Reply Y to confirm or N to cancel.</div>
+<div style="background:#2f7bf6;color:#fff;border-radius:20px;padding:10px 18px;margin:14px 0 0 auto;width:max-content;font-weight:800">Y</div>
+<div style="background:#e5e5ea;border-radius:20px;padding:14px;margin-top:14px;font-size:16px;font-weight:600">You're confirmed ✓ See you in the chair.</div></div></div></div></main></div>
+
+<!-- 3 CUT PICKER -->
+<div class="app" id="s3"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>03</b>Cut picker</div><div class="nav">Styles</div></aside>
+<main><div class="kick">Which cut do you want?</div><h1>Tap it. <span class="serif">Show it.</span></h1>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+<script>
+const cuts=[['Skin fade','Short sides to skin',1],['Taper','Clean neckline',0],['Crop','Textured fringe',0],['Buzz','One length all over',0],['Pompadour','Volume on top',0],['Side part','Classic, combed',0],['Mullet','Short front, long back',0],['Curly top','Fade + curls',0]];
+document.write(cuts.map(([n,d,on])=>`<div class="card" style="padding:16px;${on?'background:var(--ink);color:#fff;transform:scale(1.04)':''}"><div style="height:120px;border-radius:14px;background:${on?'#2a231d':'#f1e9dd'};display:grid;place-items:center"><svg width="80" height="90" viewBox="0 0 80 90"><ellipse cx="40" cy="55" rx="26" ry="30" fill="${on?'#e9dccb':'#d9c8b2'}"/><path d="M14 50 Q16 18 40 16 Q64 18 66 50 Q60 34 40 32 Q20 34 14 50Z" fill="${on?'#c89b4a':'#6b5a4a'}"/></svg></div><div style="font-weight:900;font-size:19px;margin-top:12px">${n}</div><div style="font-size:14px;font-weight:600;opacity:.7">${d}</div>${on?'<div class="pill" style="background:var(--green);color:#fff;margin-top:10px">Selected ✓</div>':''}</div>`).join(''));
+</script></div></main></div>
+
+<!-- 4 PRICE MENU -->
+<div class="app" id="s4"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>04</b>Price menu</div><div class="nav">QR code</div></aside>
+<main><div class="kick">Scan the QR</div><h1>Prices that <span class="serif">sell.</span></h1>
+<div class="row"><div class="card grow"><table>
+<tr><td>Classic cut</td><td class="muted">30 min</td><td class="r" style="font-size:22px;font-weight:900">€15</td></tr>
+<tr><td>Skin fade</td><td class="muted">40 min</td><td class="r" style="font-size:22px;font-weight:900">€18</td></tr>
+<tr><td>Cut + beard</td><td class="muted">50 min</td><td class="r" style="font-size:22px;font-weight:900">€25</td></tr>
+<tr><td>+ Hot towel</td><td class="muted">add-on</td><td class="r" style="font-size:22px;font-weight:900;color:var(--red)">+€5</td></tr>
+<tr><td>+ Eyebrows</td><td class="muted">add-on</td><td class="r" style="font-size:22px;font-weight:900;color:var(--red)">+€4</td></tr></table>
+<div class="row" style="margin-top:20px;justify-content:space-between;align-items:center"><div style="font-size:22px;font-weight:900">Skin fade + hot towel</div><div class="btn">€23 · Book</div></div></div>
+<div class="card" style="width:260px;text-align:center"><canvas id="qr" width="200" height="200"></canvas><div style="font-weight:900;font-size:20px;margin-top:12px">Scan for prices</div><div class="muted">Stick it on the mirror</div></div></div>
+<script>{const c=document.getElementById('qr').getContext('2d');let s=7;const r=()=>((s=s*16807%2147483647)/2147483647);c.fillStyle='#17130f';for(let y=0;y<25;y++)for(let x=0;x<25;x++){const f=(x<7&&y<7)||(x>17&&y<7)||(x<7&&y>17);if(f){const fx=x<7?0:18,fy=y<7?0:18,ix=x-fx,iy=y-fy;if(ix==0||iy==0||ix==6||iy==6||(ix>1&&ix<5&&iy>1&&iy<5))c.fillRect(x*8,y*8,8,8)}else if(r()>.5)c.fillRect(x*8,y*8,8,8)}}</script></main></div>
+
+<!-- 5 QUEUE -->
+<div class="app" id="s5"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>05</b>Walk-in queue</div><div class="nav">Screen</div></aside>
+<main><div class="kick">Live on the shop TV</div><h1>Nobody asks <span class="serif">"how long?"</span></h1>
+<div class="row"><div class="card" style="width:330px;background:var(--ink);color:#fff;text-align:center;padding:34px"><div style="font-size:16px;font-weight:800;letter-spacing:2px;opacity:.6">YOU'RE</div><div style="font-size:150px;font-weight:900;line-height:1">#3</div><div style="font-size:34px;font-weight:900;color:var(--brass)">≈ 25 min</div><div class="bar" style="margin-top:22px;background:#3a312a"><i style="width:40%"></i></div></div>
+<div class="card grow"><table>
+<tr><td style="font-size:22px">1</td><td>Marco</td><td class="r"><span class="pill" style="background:#e3f5e8;color:var(--green)">In the chair</span></td></tr>
+<tr><td style="font-size:22px">2</td><td>Ivan</td><td class="r muted">~10 min</td></tr>
+<tr><td style="font-size:22px">3</td><td>You</td><td class="r" style="color:var(--red)">~25 min</td></tr>
+<tr><td style="font-size:22px">4</td><td>Dani</td><td class="r muted">~40 min</td></tr></table><div class="btn" style="margin-top:22px">+ Join the queue</div></div></div></main></div>
+
+<!-- 6 TIP -->
+<div class="app" id="s6"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>06</b>Tip jar</div><div class="nav">Payouts</div></aside>
+<main><div class="kick">QR at the mirror</div><h1>Tips, <span class="serif">no cash.</span></h1>
+<div class="row"><div class="card grow"><div style="font-size:22px;font-weight:900;margin-bottom:18px">Tip Marco for your skin fade</div>
+<div class="row"><div class="card grow" style="text-align:center;font-size:38px;font-weight:900">€2</div><div class="card grow" style="text-align:center;font-size:38px;font-weight:900;background:var(--ink);color:#fff;transform:scale(1.05)">€5</div><div class="card grow" style="text-align:center;font-size:38px;font-weight:900">€10</div></div>
+<div style="margin-top:22px;background:var(--green);color:#fff;border-radius:18px;padding:18px;text-align:center;font-weight:900;font-size:20px">Pay €5 with Apple Pay</div></div>
+<div class="card" style="width:270px"><div class="kick">This week</div><div style="font-size:52px;font-weight:900;margin:6px 0">€86</div><div class="muted">in tips · example</div><div class="bar" style="margin-top:18px"><i style="width:72%"></i></div></div></div></main></div>
+
+<!-- 7 REVIEW -->
+<div class="app" id="s7"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>07</b>Reviews</div><div class="nav">Feedback</div></aside>
+<main><div class="kick">After every cut</div><h1>How was your <span class="serif">cut?</span></h1>
+<div class="row"><div class="card grow" style="text-align:center;padding:36px"><div style="font-size:78px;letter-spacing:6px;color:#f5be28">★★★★★</div><div style="font-size:22px;font-weight:800;margin:16px 0 24px">Loved it? Tell Google in one tap.</div><div class="btn" style="font-size:20px">Post on Google →</div></div>
+<div class="card" style="width:300px"><div class="kick">Routing</div><div style="margin-top:16px;font-weight:800;font-size:18px">★★★★★ / ★★★★</div><div class="muted" style="margin-bottom:16px">→ Google review page</div><div style="font-weight:800;font-size:18px">★★★ or less</div><div class="muted">→ private message to you</div></div></div></main></div>
+
+<!-- 8 MONEY -->
+<div class="app" id="s8"><aside><div class="brand">BLADE <span>&</span> BRUSH</div><div class="nav on"><b>08</b>Money</div><div class="nav">Cuts</div></aside>
+<main><div class="kick">This week · example data</div><h1>Know what you <span class="serif">made.</span></h1>
+<div class="row"><div class="card grow"><div style="display:flex;align-items:flex-end;gap:22px;height:300px;padding-top:10px">
+<script>document.write([['Mon',6],['Tue',9],['Wed',7],['Thu',11],['Fri',14],['Sat',12]].map(([d,v],i)=>`<div style="flex:1;text-align:center"><div style="font-weight:900;margin-bottom:6px">€${v*18}</div><div style="height:${v*18}px;border-radius:12px;background:${i==4?'var(--red)':'var(--ink)'}"></div><div class="muted" style="margin-top:8px">${d}</div></div>`).join(''))</script></div></div>
+<div class="card" style="width:260px"><div class="kick">Total</div><div style="font-size:54px;font-weight:900;color:var(--green)">€1,062</div><div class="muted">59 cuts · avg €18</div><div style="margin-top:22px;font-weight:800">Best day</div><div style="font-size:26px;font-weight:900">Friday</div></div></div></main></div>
+
+<script>const n=new URLSearchParams(location.search).get('s')||'1';document.getElementById('s'+n).classList.add('on');</script>
+</body>
+</html>
