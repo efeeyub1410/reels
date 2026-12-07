@@ -14,7 +14,7 @@ Fonts used: Inter Display (Bold/Black), Lora Italic, DejaVu Sans Mono (already i
 ## Steps for a new reel (work dir e.g. /home/claude/build/<slug>)
 1. **Build the tool** as one self-contained `site/index.html` (vanilla HTML/CSS/JS), designed to look great at 960x860. See `example_site/` for the quality bar. Use `.rise` entrance animations so the hook's first frame already moves.
 2. **Record it**: adapt `record_site.py` — scroll keyframes (`keys`) and click events (`events`, matched by element text) for `hook` (120 frames) and `play` (300 frames). Animations are driven frame-by-frame with the Web Animations API, so timing is deterministic.
-3. **Voiceover**: edit the 4 lines in `vo.py` (s1 hook, s2 prompt/code, s3 the tool working, s4 CTA) and run `python3 vo.py am_michael 1.15 <workdir>/vo`. Note each line's length.
+3. **Voiceover**: edit the 4 lines in `vo.py` (s1 hook, s2 prompt/code, s3 the tool working, s4 CTA) and run `python3 vo.py bm_george 1.15 <workdir>/vo`. Note each line's length.
 4. **Compose**: copy `compose.py`, change the captions, PROMPT, labels, TAGS, chips/stamps, and set `SCENES` durations so each scene is ≥ its VO line + 0.3 s. Draw stills first (`python3 compose.py <workdir> still:s1:0.1 still:s3:5`) and look at them; then render (`python3 compose.py <workdir>`).
 5. **Mix**: set `starts` in `mix.py` to the scene start times (+0.15 s), run it, then concat scenes + `vo/mix.wav` with ffmpeg (`-c:v copy`).
 6. **Publish**: copy the mp4 to `videos/YYYY-MM-DD-<slug>.mp4`, commit, push to `main`. Public URL:
