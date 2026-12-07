@@ -348,9 +348,10 @@ def base_frame(t):
         draw_pole(img, t)
         draw_scissors(img, t)
         # cards flash through fast while the claim builds
-        k = int(t / 0.2) % 8
-        hc = shot_card(k, t, W_=880, src=clip_frame(k, 1.7), tilt=[-.3, .3, -.2, .25, -.3, .2, -.25, .3][k], zoom=1.04)
-        place_shot(img, hc, W / 2, 1180)
+        seg = HOOK / 3; si = min(2, int(t / seg)); k = [0, 1, 7][si]; st = t - si * seg
+        clip_t = 0.35 + (st / seg) * 1.3          # each clip sped up so its tap lands mid-segment
+        hc = shot_card(k, clip_t, W_=880, src=clip_frame(k, clip_t), tilt=[-.3, .3, -.2, .25, -.3, .2, -.25, .3][k], zoom=1.04)
+        place_shot(img, hc, W / 2 + 50, 1180)
         d = ImageDraw.Draw(img)
         s = back(t / 0.25)
         d.text((W / 2, 330), '8', font=cond(max(1, int(320 * s))), fill=WHITE, anchor='mm')
