@@ -9,6 +9,7 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 
 | Day | Build | Hook (problem first) | Status |
 |---|---|---|---|
+| 0 | Series trailer: "8 things to build for your barbershop with Claude" (list format of reference #5) | "Barbers: I'm building 8 tools for your shop. One a day." | scheduled 2026-12-08 20:00 |
 | 1 | Digital loyalty card (stamps, every 10th cut free, save to home screen) | "Barbers: your customers lose your paper stamp cards." — a paper card tears on frame 0 | todo |
 | 2 | No-show fixer: booking page with reminder + confirm/cancel | "Empty chair. Again. They didn't show up." | todo |
 | 3 | "What cut do I want?" style picker (fade, taper, crop…) | "Clients can never explain what cut they want." | todo |
@@ -21,6 +22,7 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 After day 8: continue "You asked, Claude built it" with viewer ideas (comments with BUILD), or a new series.
 
 ## Posted log
+- 2026-12-08 — Series trailer (8 tools, one a day) — videos/2026-12-08-series-trailer.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
 
 ## The hook (first 3 seconds) — the most important part of every reel
@@ -52,6 +54,7 @@ Hook storyboards for the series (starting points; improve if a stronger idea com
 | 8 | A pile of crumpled receipts and a calculator flashing ERROR | Receipts fly into a clean weekly chart, total locks | "Barbers: do you actually know what you made this week?" |
 
 ## Rules
+- **One reel per day.** If the posted log already has an entry for today's date, do not make another reel that day.
 - Post time: **20:00 Europe/Sofia** daily (Europe evening peak, US lunchtime). Build starts ~18:30.
 - **No AI-generated label** on any platform (user's choice).
 - Voice: Kokoro TTS `am_michael`, speed 1.15; music ducked under the voice (pipeline/mix.py).
