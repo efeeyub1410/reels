@@ -25,6 +25,16 @@ After day 8: continue "You asked, Claude built it" with viewer ideas (comments w
 - 2026-12-08 — Series trailer (8 tools, one a day) — format: single narrator (Liam) — videos/2026-12-08-series-trailer-v12.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
 
+## Quality bar (user's standing instruction: take the time, do not cut corners to save effort)
+
+Every reel must match or beat the series trailer (`videos/2026-12-08-series-trailer-v12.mp4`, code in `pipeline/trailer/`) and follow STYLE_REFERENCES.md. Concretely:
+- **Real, working tool**, recorded being used: scrolling + a visible tap (white finger cursor, red ripple) + the result appearing. Never a drawn mockup.
+- **Cinematic motion**: clips whip in with motion blur and slight 3D tilt, slow push-in/drift, glare sweep, blur-fade exits. Letter-by-letter text reveals, self-drawing underline, word-by-word descriptions, sliding chips. A new visual every ~1.5 s.
+- **Barber touches** where they fit (subtle pole glow, snipping scissors) for contrast — a little, not a lot.
+- **Smooth everything**: ~0.2 s crossfade at every scene change, never an empty frame, never animate font size frame-by-frame.
+- **Audio**: ElevenLabs (Liam / George); cut lines ~60 ms before the first word and check the energy onset so no syllable is clipped; music low and ducked.
+- **Check like a viewer**: before posting, render contact sheets at 10–15 fps across the hook (0–3.5 s), every scene change and the ending, and look at them. Fix anything that jumps, overlaps, clips, or looks unfinished, and re-render. Repeat until clean. Spending more time or tokens on this is expected.
+
 ## The hook (first 3 seconds) — the most important part of every reel
 
 Vibe: punchy, confident, a bit cheeky. Barber-shop problem first, then the fix lands fast. Same cream paper + hard-shadow sticker look as the example reels the user liked; something physical happens to an object on screen.
