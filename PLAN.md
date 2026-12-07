@@ -23,6 +23,34 @@ After day 8: continue "You asked, Claude built it" with viewer ideas (comments w
 ## Posted log
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
 
+## The hook (first 3 seconds) — the most important part of every reel
+
+Vibe: punchy, confident, a bit cheeky. Barber-shop problem first, then the fix lands fast. Same cream paper + hard-shadow sticker look as the example reels the user liked; something physical happens to an object on screen.
+
+Before building anything, load the virality skill, write **3 hooks**, and keep only one that passes all 8 checks:
+1. Frame 0 is already moving (no fade-in, no empty or black frame).
+2. Frame 0 shows something the viewer instantly recognises (a stamp card, an empty barber chair, a phone, a price board), not abstract art.
+3. The main object fills ≥ 40% of the frame and moves from frame 1.
+4. Something extraordinary happens before 3 s: it tears, shatters, burns, flips, stamps, a number races and locks.
+5. The claim lands at ~1.2–1.6 s, word by word, big and high contrast.
+6. The first spoken word is within 0.5 s and is the subject ("Barbers:"), not filler.
+7. It works on mute.
+8. It is about the viewer's shop/customers ("your customers", "your chair"), not about AI or me.
+
+Then render stills at 0.0 s, 0.5 s, 1.2 s, 2.0 s and 3.0 s and look at them. If 0.0 s and 0.5 s look nearly the same, or the claim is hard to read, fix it before rendering the rest.
+
+Hook storyboards for the series (starting points; improve if a stronger idea comes up):
+| Day | 0.0 s | ~1.2 s event | Claim (VO + words) |
+|---|---|---|---|
+| 1 | A paper stamp card with 7/10 stamps fills the frame, wobbling | It rips in half; the phone loyalty card slams in with the 8th stamp thudding on | "Barbers: your customers lose your paper stamp cards." |
+| 2 | Empty barber chair spinning slowly, clock ticking fast | A red "NO-SHOW" stamp slams onto the frame | "Empty chair. Again. They didn't show up." |
+| 3 | Customer photo with 5 hairstyle labels flashing over the head | Labels collapse into one "SKIN FADE ✓" chip | "Your clients can never explain the cut they want." |
+| 4 | A blurry, crooked price photo taped to a wall | It peels off and falls; a crisp QR menu flips in | "Your price list is a blurry photo on the wall." |
+| 5 | A crowd of "how long?" speech bubbles popping in | A big "#3 · 25 MIN" counter races and locks | "Walk-ins keep asking you: how long?" |
+| 6 | An empty tip jar, a coin spinning and falling over | A QR tip card stamps onto the mirror, tip counter jumps | "Nobody carries cash anymore. So no tips." |
+| 7 | Google rating stuck at 3 reviews, star blinking | Stars race up, the counter rolls 3 → 47 (shown as a demo, not a real shop's numbers) | "Your happy customers never leave reviews." |
+| 8 | A pile of crumpled receipts and a calculator flashing ERROR | Receipts fly into a clean weekly chart, total locks | "Barbers: do you actually know what you made this week?" |
+
 ## Rules
 - Post time: **20:00 Europe/Sofia** daily (Europe evening peak, US lunchtime). Build starts ~18:30.
 - **No AI-generated label** on any platform (user's choice).
