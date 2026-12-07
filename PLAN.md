@@ -22,7 +22,7 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 After day 8: continue "You asked, Claude built it" with viewer ideas (comments with BUILD), or a new series.
 
 ## Posted log
-- 2026-12-08 — Series trailer (8 tools, one a day) — videos/2026-12-08-series-trailer-v2.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
+- 2026-12-08 — Series trailer (8 tools, one a day) — videos/2026-12-08-series-trailer-v3.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
 
 ## The hook (first 3 seconds) — the most important part of every reel
@@ -57,7 +57,7 @@ Hook storyboards for the series (starting points; improve if a stronger idea com
 - **One reel per day.** If the posted log already has an entry for today's date, do not make another reel that day.
 - Post time: **20:00 Europe/Sofia** daily (Europe evening peak, US lunchtime). Build starts ~18:30.
 - **No AI-generated label** on any platform (user's choice).
-- Voice: Kokoro TTS `bm_george` (British male), speed 1.15, lang en-gb — the user picked this voice; no pitch shifting; music ducked under the voice (pipeline/mix.py).
+- Voice: **ElevenLabs two-voice conversation** — barber = Liam (`TX3LPaxmHKxFdv7VOQHJ`), Claude = George (`JBFqnCBsd6RMkjVDRZzb`), model eleven_v4, one take per voice per reel. The barber talks to Claude and Claude answers; natural pauses and emotion tags, no "uh". See pipeline/README.md step 3.
 - Style: cream paper + dot grid, black-outlined cards with hard shadows, word-by-word captions top-left with one red italic serif accent word, mono labels top, tag chips row, stamps/chips popping in (pipeline/compose.py).
 - Fully made by Claude: no footage from the user.
 - Use fictional shop names (e.g. "Blade & Brush"); never a real business. No fake reviews or testimonials presented as real.
