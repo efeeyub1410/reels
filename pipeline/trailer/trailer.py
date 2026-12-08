@@ -375,9 +375,9 @@ def base_frame(t):
     elif t < LIST_END:
         k = int((t - HOOK) / PER); lt = (t - HOOK) - k * PER
         header(img, t); rail(img, k)
-        e = ease(lt / 0.42)                              # entry: whip in from the right with motion blur
-        x_in = W / 2 + (1 - e) * 900
-        speed = (1 - ease((lt + 1 / FPS) / 0.42)) - (1 - e)
+        e = ease((lt + 0.08) / 0.36)                     # entry: whip in from the right with motion blur
+        x_in = W / 2 + (1 - e) * 620
+        speed = (1 - ease((lt + 0.08 + 1 / FPS) / 0.36)) - (1 - e)
         tilt = (1 - e) * 0.9 + 0.12 * math.sin(lt * 1.3)  # settles to a gentle float
         zoom = 1.0 + 0.05 * (lt / PER)                   # slow push-in
         pan = -0.15 + 0.3 * (lt / PER)                   # gentle drift
@@ -410,16 +410,51 @@ def base_frame(t):
     else:
         lt = t - LIST_END - PICK
         draw_pole(img, lt, x=990, y0=600, h=460, alpha=0.45)
-        draw_scissors(img, lt, cx=860, cy=1480, size=190, alpha=0.5, rot=-25)
+        draw_scissors(img, lt, cx=840, cy=400, size=170, alpha=0.5, rot=-25)
         def slide(layer, x, y, t0, dist=60):
             k = ease((lt - t0) / 0.35)
             if k <= 0: return
             layer = layer.copy(); layer.putalpha(Image.eval(layer.getchannel('A'), lambda a: int(a * k)))
             img.alpha_composite(layer, (int(x), int(y + (1 - k) * dist)))
         slide(CTA_COMMENT, 50, 620, 0.0)
-        slide(CTA_BUILD, 50, 800, 0.3)
+        if lt > 0.65:
+            pk = 1 + 0.035 * math.sin((lt - 0.65) * 5.5)
+            bb = CTA_BUILD.resize((int(CTA_BUILD.width * pk), int(CTA_BUILD.height * pk)), Image.LANCZOS)
+            img.alpha_composite(bb, (int(50 - (bb.width - CTA_BUILD.width) / 2), int(800 - (bb.height - CTA_BUILD.height) / 2)))
+        else:
+            slide(CTA_BUILD, 50, 800, 0.3)
         slide(CTA_SUB1, 50, 1110, 0.8)
         slide(CTA_SUB2, 50, 1190, 1.4)
+        # a comment box: you type BUILD and send it
+        ck = ease((lt - 1.9) / 0.35)
+        if ck > 0:
+            box = Image.new('RGBA', (980, 110), (0, 0, 0, 0)); bd = ImageDraw.Draw(box)
+            bd.rounded_rectangle((0, 0, 979, 109), 55, fill=(38, 35, 34, 240), outline=(80, 74, 70), width=2)
+            bd.ellipse((22, 22, 88, 88), fill=(90, 84, 80)); bd.text((55, 55), 'you', font=inter(22, 'Bold'), fill=WHITE, anchor='mm')
+            msg = 'BUILD money tracker'; n = int(len(msg) * ease((lt - 2.25) / 0.9))
+            sent = lt > 3.45
+            if not sent:
+                txt = msg[:n] + ('|' if int(lt * 4) % 2 == 0 else '')
+                bd.text((112, 55), txt if n else 'Add a comment...', font=inter(38, 'Bold'), fill=(WHITE if n else (140, 132, 125)), anchor='lm')
+            else:
+                bd.text((112, 55), 'Add a comment...', font=inter(38, 'Bold'), fill=(140, 132, 125), anchor='lm')
+            bd.ellipse((880, 20, 950, 90), fill=SALMON); bd.text((915, 55), '↑', font=ImageFont.truetype(DJ, 40), fill=INK, anchor='mm')
+            box.putalpha(Image.eval(box.getchannel('A'), lambda a: int(a * ck)))
+            img.alpha_composite(box, (50, int(1290 + (1 - ck) * 50)))
+            # tap on send + ripple
+            if 3.1 < lt < 3.9:
+                d2 = ImageDraw.Draw(img); tk = ease((lt - 3.1) / 0.3)
+                fx, fy = 50 + 915 + (1 - tk) * 120, 1345 + (1 - tk) * 90
+                d2.ellipse((fx - 30, fy - 30, fx + 30, fy + 30), fill=(255, 255, 255, 220), outline=INK, width=3)
+                rk = (lt - 3.4) / 0.45
+                if 0 < rk < 1:
+                    r = 30 + rk * 80; d2.ellipse((50 + 915 - r, 1345 - r, 50 + 915 + r, 1345 + r), outline=RED + (int(255 * (1 - rk)),), width=5)
+            if sent:
+                bk = back((lt - 3.45) / 0.3)
+                bub = Image.new('RGBA', (560, 90), (0, 0, 0, 0)); bbd = ImageDraw.Draw(bub)
+                bbd.rounded_rectangle((0, 0, 559, 89), 45, fill=SALMON); bbd.text((32, 45), 'you: BUILD money tracker', font=inter(34, 'Black'), fill=INK, anchor='lm')
+                bub = bub.resize((max(1, int(560 * max(.05, min(bk, 1.1)))), max(1, int(90 * max(.05, min(bk, 1.1))))))
+                img.alpha_composite(bub, (50, 1420))
     return img
 
 BOUNDS = [HOOK, LIST_END, LIST_END + PICK]
