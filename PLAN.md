@@ -10,7 +10,7 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 | Day | Build | Hook (problem first) | Status |
 |---|---|---|---|
 | 0 | Series trailer: "8 things to build for your barbershop with Claude" (list format of reference #5) | "Barbers: I'm building 8 tools for your shop. One a day." | scheduled 2026-12-08 20:00 |
-| 1 | Digital loyalty card (stamps, every 10th cut free, save to home screen) | "Barbers: your customers lose your paper stamp cards." — a paper card tears on frame 0 | todo |
+| 1 | Digital loyalty card (stamps, every 10th cut free, save to home screen) | "Barbers: your stamp card now lives on their phone." — real tap + stamp on frame 0, paper card rips at 3.5 s | posted 2026-12-09 20:00 |
 | 2 | No-show fixer: booking page with reminder + confirm/cancel | "Empty chair. Again. They didn't show up." | todo |
 | 3 | Weekly earnings tracker for barbers | "Barbers: do you actually know what you made this week?" | todo |
 | 4 | "What cut do I want?" style picker (fade, taper, crop…) | "Clients can never explain what cut they want." | todo |
@@ -22,6 +22,7 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 After day 8: continue "You asked, Claude built it" with viewer ideas (comments with BUILD), or a new series.
 
 ## Posted log
+- 2026-12-09 — Day 1 of 8: digital loyalty card — format: conversation (Liam barber ↔ George as Claude; problem → ask → built) — 24.6 s — videos/2026-12-09-day1-loyalty-card.mp4 — scheduled 20:00 on IG, TikTok, YouTube. Hook: frame 0 = real loyalty card with a tap stamping 7→8, claim lands 1.0–2.8 s, pain line after. Target: IG skip <60%, TikTok avg watch >8 s.
 - 2026-12-08 — (extra, not a series day) "How Claude made the Moon what-if reel" tutorial — two voices (Liam + George) — videos/2026-12-08-how-claude-made-moon-reel.mp4 — scheduled for 2026-12-09 18:00 on IG, TikTok, YouTube. It does NOT count as the 2026-12-09 reel: Day 1 still gets made and posted at 20:00 that day.
 - 2026-12-08 — Series trailer (8 tools, one a day) — format: single narrator (Liam) — videos/2026-12-08-series-trailer-v13.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
@@ -32,8 +33,10 @@ Windsor account IDs — just.prompt_it: Instagram `17841452924754364`, TikTok `_
 
 | Posted | Reel | TikTok views / avg watch / full-watch | IG views / skip <3s / avg watch | Lesson |
 |---|---|---|---|---|
-| 2026-12-07 | Barber shop website (26.7 s) | 496 / 4.9 s / 0.4% | 156 / 75% / 5.4 s | Opened on text, not on the result. 3 in 4 swipe away before 3 s. |
-| 2026-12-08 | Series trailer (23.4 s) | 471 / 2.4 s / 0.8% | 69 / 76% / 5.8 s | List/announcement hook held people even less (2.4 s on TikTok). |
+| 2026-12-07 | Barber shop website (26.7 s) | 496 / 4.9 s / 0.4% | 157 / 76% / 5.4 s | Opened on text, not on the result. 3 in 4 swipe away before 3 s. |
+| 2026-12-08 | Series trailer (23.4 s) | 472 / 2.4 s / 0.8% | 99 / 72% / 5.8 s | List/announcement hook held people even less (2.4 s on TikTok). IG skip improved a little (72%) but still far over target. |
+| 2026-12-09 18:00 | Moon reel tutorial, extra (52.9 s) | 82 / 3.8 s / 0% | 0 / – / – (IG insights not in yet) | Long "how I made it" about AI/me, not the viewer: lowest reach so far and nobody finished it. Keep reels ~20–25 s and about the viewer's shop. |
+| 2026-12-09 20:00 | Day 1 loyalty card (24.6 s) | – | – | First reel with frame 0 = real tool + tap. Check tomorrow against 76% IG skip / 4.9 s TikTok avg watch. |
 
 **What this says (2026-12-09):** reach is fine (≈500 TikTok views each), the first 3 seconds are not. Target for the next reels: IG skip rate under 60% and TikTok average watch time over 8 s.
 - Frame 0 = the finished tool already working (a tap and a result on screen), not a title card or a list.
