@@ -26,6 +26,20 @@ After day 8: continue "You asked, Claude built it" with viewer ideas (comments w
 - 2026-12-08 — Series trailer (8 tools, one a day) — format: single narrator (Liam) — videos/2026-12-08-series-trailer-v13.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
 
+## Performance log (Windsor.ai, read before writing the hook)
+Numbers from the Windsor.ai connector. Each daily run adds yesterday's reel here before making a new one.
+Windsor account IDs — just.prompt_it: Instagram `17841452924754364`, TikTok `_000ykVmV_-v3AoSZ6x4EYgc3AzhlQ89flVD`, YouTube `173915` (justpit123@gmail.com). (@whatif_daily3d: Instagram `17841450745713916`, TikTok `_000lbsYIZLocjQK6K0iZ8Ohb89a81BhvowH`, YouTube `173904` — not this account, ignore for just.prompt_it.)
+
+| Posted | Reel | TikTok views / avg watch / full-watch | IG views / skip <3s / avg watch | Lesson |
+|---|---|---|---|---|
+| 2026-12-07 | Barber shop website (26.7 s) | 496 / 4.9 s / 0.4% | 156 / 75% / 5.4 s | Opened on text, not on the result. 3 in 4 swipe away before 3 s. |
+| 2026-12-08 | Series trailer (23.4 s) | 471 / 2.4 s / 0.8% | 69 / 76% / 5.8 s | List/announcement hook held people even less (2.4 s on TikTok). |
+
+**What this says (2026-12-09):** reach is fine (≈500 TikTok views each), the first 3 seconds are not. Target for the next reels: IG skip rate under 60% and TikTok average watch time over 8 s.
+- Frame 0 = the finished tool already working (a tap and a result on screen), not a title card or a list.
+- Spoken claim lands by 1.5 s; the barber's pain line comes *after* the result is visible, not before.
+- Cut the reel to ~20 s unless every extra second shows something new.
+
 ## Quality bar (user's standing instruction: take the time, do not cut corners to save effort)
 
 Every reel must match or beat the series trailer (`videos/2026-12-08-series-trailer-v13.mp4`, code in `pipeline/trailer/`) and follow STYLE_REFERENCES.md. Concretely:
