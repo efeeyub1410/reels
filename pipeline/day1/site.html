@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Blade & Brush · Loyalty card</title>
+<style>
+:root{--ink:#17130f;--cream:#f4ece0;--paper:#fbf7f0;--brass:#c89b4a;--muted:#8a7d6c;--red:#e2483a;--green:#2eaa50;--line:#e5dacb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:400px;height:820px;overflow:hidden}
+body{font-family:"Inter Display",system-ui,sans-serif;background:var(--paper);color:var(--ink);position:relative}
+.serif{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+#app{position:absolute;inset:0;padding:22px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+.brand{font-weight:900;font-size:19px;letter-spacing:.6px;color:var(--ink)}.brand span{color:var(--brass)}
+.hi{margin:22px 0 4px;font-size:15px;font-weight:700;color:var(--muted)}
+h1{font-size:38px;font-weight:900;line-height:1.02;letter-spacing:-.5px}
+h1 .serif{color:#a87a2c}
+.card{margin-top:20px;background:var(--ink);color:var(--cream);border-radius:26px;padding:22px 20px 20px;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(40,25,10,.28)}
+.card:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#3a2f24,transparent 70%)}
+.crow{display:flex;justify-content:space-between;align-items:baseline;position:relative}
+.cname{font-size:13px;font-weight:800;letter-spacing:2px;color:#b9ab97}
+.count{font-size:34px;font-weight:900}.count small{font-size:18px;color:#b9ab97;font-weight:800}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0 16px;position:relative}
+.st{aspect-ratio:1;border-radius:50%;border:3px dashed #6b5e50;display:grid;place-items:center;font-size:26px;color:var(--ink);position:relative}
+.st.on{border:3px solid var(--brass);background:var(--brass)}
+.st.free{border:3px dashed var(--red);color:var(--red);font-size:12px;font-weight:900;letter-spacing:.5px}
+.st.free.on{background:var(--red);border-color:var(--red);color:#fff}
+.bar{height:10px;border-radius:9px;background:#2f271f;overflow:hidden}.bar i{display:block;height:100%;width:70%;background:linear-gradient(90deg,var(--brass),#e0b866);border-radius:9px}
+.more{margin-top:10px;font-size:15px;font-weight:700;color:#d8cbb6}
+.btn{margin-top:18px;background:var(--red);color:#fff;border-radius:18px;padding:18px;text-align:center;font-weight:900;font-size:19px;box-shadow:0 8px 20px rgba(226,72,58,.35)}
+.sub{display:flex;gap:10px;margin-top:14px}
+.mini{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.mini b{display:block;font-size:22px;font-weight:900}.mini span{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.5px}
+.hist{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 14px}
+.hist div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0e8dc;font-size:14px;font-weight:700}.hist div:last-child{border:0}
+.hist em{font-style:normal;color:var(--muted)}
+/* free cut overlay */
+#free{position:absolute;left:20px;right:20px;top:250px;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:26px 20px;text-align:center;box-shadow:8px 8px 0 var(--ink);opacity:0;transform:scale(.6)}
+#free .big{font-size:46px;font-weight:900;line-height:1}#free .big .serif{color:var(--red)}
+#free p{margin-top:10px;font-weight:700;color:var(--muted)}
+#free .code{margin-top:14px;display:inline-block;background:var(--ink);color:var(--cream);border-radius:12px;padding:10px 16px;font-family:monospace;font-size:18px;font-weight:700;letter-spacing:2px}
+.conf{position:absolute;width:10px;height:16px;border-radius:2px;opacity:0}
+/* add to home sheet + home screen */
+#sheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f6;border-radius:22px 22px 0 0;padding:16px 18px 30px;transform:translateY(110%);box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+#sheet .grab{width:40px;height:5px;border-radius:3px;background:#c7c7cc;margin:0 auto 14px}
+#sheet .row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:14px}
+#sheet .ic{width:52px;height:52px;border-radius:13px;background:var(--ink);display:grid;place-items:center;color:var(--brass);font-weight:900;font-size:18px}
+#sheet .opt{margin-top:10px;background:#fff;border-radius:14px;padding:16px;font-weight:700;font-size:16px;display:flex;justify-content:space-between}
+#sheet .opt.hl{color:#0a64e0}
+#home{position:absolute;inset:0;background:linear-gradient(160deg,#c9a77a,#6f4e37 55%,#2b1f17);opacity:0;padding:70px 26px}
+#home .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 18px}
+.app{text-align:center;color:#fff;font-size:11px;font-weight:600}
+.app i{display:block;width:68px;height:68px;border-radius:17px;margin:0 auto 6px;background:rgba(255,255,255,.28)}
+#bb i{background:var(--ink);display:grid;place-items:center;color:var(--brass);font-style:normal;font-weight:900;font-size:22px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+#tap{position:absolute;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.88);border:3px solid rgba(23,19,15,.85);box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;z-index:99;opacity:0}
+#rip{position:absolute;border-radius:50%;border:6px solid rgba(226,72,58,.85);pointer-events:none;z-index:98;opacity:0}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><div class="brand">BLADE <span>&</span> BRUSH</div><div>Loyalty</div></div>
+  <div class="hi">Hey Marco 👋</div>
+  <h1>Your cuts, <span class="serif">counted.</span></h1>
+  <div class="card">
+    <div class="crow"><div class="cname">STAMP CARD</div><div class="count" id="cnt">7<small> / 10</small></div></div>
+    <div class="stamps" id="stamps"></div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="more" id="more">3 more cuts until a free one</div>
+  </div>
+  <div class="btn" id="btn">✂ Stamp this cut</div>
+  <div class="sub"><div class="mini"><span>VISITS</span><b id="vis">17</b></div><div class="mini"><span>FREE CUTS</span><b>1</b></div><div class="mini"><span>MEMBER</span><b>2025</b></div></div>
+  <div class="hist"><div>Skin fade <em>2 Dec</em></div><div>Cut + beard <em>18 Nov</em></div><div>Skin fade <em>4 Nov</em></div></div>
+</div>
+<div id="free"><div class="big">FREE <span class="serif">cut!</span></div><p>Your 10th cut is on us, Marco.</p><div class="code">B&amp;B-FREE-10</div></div>
+<div id="sheet"><div class="grab"></div><div class="row"><div class="ic">B&amp;B</div><div><div style="font-weight:900">Blade &amp; Brush</div><div style="font-size:13px;color:#8e8e93">bladeandbrush.shop/card</div></div></div>
+<div class="opt">Copy <span>⧉</span></div><div class="opt hl" id="addhome">Add to Home Screen <span>⊞</span></div><div class="opt">Share… <span>↑</span></div></div>
+<div id="home"><div class="grid" id="hgrid"></div></div>
+<div id="tap"></div><div id="rip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const S=$('stamps');for(let i=0;i<10;i++){const d=document.createElement('div');d.className='st'+(i==9?' free':'');d.textContent=i==9?'FREE':'';S.appendChild(d)}
+const st=[...S.children];
+const H=$('hgrid');['Phone','Maps','Photos','Camera','Mail','Notes','Clock','Music','Wallet','Weather','Calendar'].forEach(n=>{H.insertAdjacentHTML('beforeend',`<div class="app"><i></i>${n}</div>`)});
+H.insertAdjacentHTML('beforeend','<div class="app" id="bb" style="opacity:0"><i>B&amp;B</i>Blade &amp; Brush</div>');
+for(let i=0;i<26;i++){const c=document.createElement('div');c.className='conf';c.style.background=['#e2483a','#c89b4a','#2eaa50','#17130f','#2f7bf6'][i%5];document.body.appendChild(c)}
+const confs=[...document.querySelectorAll('.conf')];
+const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=x=>{x=Math.max(0,Math.min(1,x));return 1+Math.sin(x*Math.PI)*0.3};
+function center(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function cursor(t,target,T,from=[150,170]){
+  const [tx,ty]=center(target);const sx=tx+from[0],sy=ty+from[1];
+  const k=ease((t-(T-0.5))/0.5);const x=sx+(tx-sx)*k,y=sy+(ty-sy)*k;
+  const press=(t>T&&t<T+0.12)?0.8:1;const a=Math.min(1,Math.max(0,(t-(T-0.6))/0.1))*(t>T+0.7?Math.max(0,1-(t-T-0.7)/0.2):1);
+  const c=$('tap');c.style.opacity=a;c.style.left=(x-30)+'px';c.style.top=(y-30)+'px';c.style.transform=`scale(${press})`;
+  const r=$('rip');const rk=(t-T)/0.45;if(rk>0&&rk<1){const s=36+rk*140;r.style.opacity=1-rk;r.style.width=r.style.height=s+'px';r.style.left=(tx-s/2)+'px';r.style.top=(ty-s/2)+'px'}else r.style.opacity=0;
+}
+function setCount(n,k){ // n stamps fully on, stamp n (0-based index n) animating in with k
+  st.forEach((s,i)=>{const on=i<n||(i==n&&k>0);s.classList.toggle('on',on);if(i<9)s.textContent=on?'✂':'';s.style.transform=(i==n&&k>0)?`scale(${pop(k)}) rotate(${(1-ease(k))*-30}deg)`:'none'});
+  const v=n+(k>0?1:0);$('cnt').innerHTML=v+'<small> / 10</small>';$('cnt').style.transform=k>0&&k<1?`scale(${pop(k)})`:'none';
+  $('bar').style.width=(n*10+10*ease(k))+'%';const left=10-v;$('more').textContent=left>0?`${left} more cut${left>1?'s':''} until a free one`:'Free cut unlocked 🎉';
+  $('vis').textContent=17+(v-7);
+}
+// modes: hook (7->8, tap at 0.45), stamp (8->9 with scroll, tap at 0.9), home (sheet->home icon), free (9->10, free card)
+window.frameAt=function(mode,t){
+  $('app').style.transform='none';
+  if(mode==='hook'){const T=0.45;setCount(7,ease((t-T)/0.35));cursor(t,$('btn'),T,[120,160]);}
+  if(mode==='stamp'){const T=1.0;$('app').style.transform=`translateY(${-30*ease(t/0.7)+30*ease((t-0.7)/0.3)}px)`;setCount(8,ease((t-T)/0.35));cursor(t,$('btn'),T);}
+  if(mode==='home'){setCount(9,0);const sk=ease(t/0.35);$('sheet').style.transform=`translateY(${110-110*sk}%)`;cursor(t,$('addhome'),0.75,[110,130]);
+    const hk=ease((t-1.05)/0.3);$('home').style.opacity=hk;if(hk>0.5){$('tap').style.opacity=0;$('rip').style.opacity=0}
+    const bk=back((t-1.35)/0.4);const bb=$('bb');bb.style.opacity=Math.min(1,Math.max(0,(t-1.35)/0.1));bb.style.transform=`scale(${Math.max(0.01,bk)})`;}
+  if(mode==='free'){const T=0.55;const k=ease((t-T)/0.35);setCount(9,k);cursor(t,$('btn'),T);
+    const fk=back((t-T-0.25)/0.4);const f=$('free');f.style.opacity=Math.min(1,Math.max(0,(t-T-0.25)/0.12));f.style.transform=`scale(${0.6+0.4*Math.max(0,fk)}) rotate(${-3*Math.max(0,fk)}deg)`;
+    confs.forEach((c,i)=>{const ck=(t-T-0.2)/1.4;if(ck<0){c.style.opacity=0;return}const a=i/26*Math.PI*2,v=180+((i*37)%90);c.style.opacity=Math.max(0,1-ck*0.8);c.style.left=(200+Math.cos(a)*v*ease(ck))+'px';c.style.top=(360+Math.sin(a)*v*ease(ck)+ck*ck*260)+'px';c.style.transform=`rotate(${i*40+ck*500}deg)`});}
+};
+window.frameAt('hook',0);
+</script>
+</body>
+</html>
