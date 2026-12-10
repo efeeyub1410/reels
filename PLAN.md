@@ -11,7 +11,7 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 |---|---|---|---|
 | 0 | Series trailer: "8 things to build for your barbershop with Claude" (list format of reference #5) | "Barbers: I'm building 8 tools for your shop. One a day." | scheduled 2026-12-08 20:00 |
 | 1 | Digital loyalty card (stamps, every 10th cut free, save to home screen) | "Barbers: your stamp card now lives on their phone." — real tap + stamp on frame 0, paper card rips at 3.5 s | posted 2026-12-09 20:00 |
-| 2 | No-show fixer: booking page with reminder + confirm/cancel | "Empty chair. Again. They didn't show up." | todo |
+| 2 | No-show fixer: booking page with reminder + confirm/cancel | "Barbers: your empty chair now refills itself." — real tool on frame 0: tap "Can't make it", 3:00 row goes red, waitlist refills it green by 2.4 s | posted 2026-12-10 20:00 |
 | 3 | Weekly earnings tracker for barbers | "Barbers: do you actually know what you made this week?" | todo |
 | 4 | "What cut do I want?" style picker (fade, taper, crop…) | "Clients can never explain what cut they want." | todo |
 | 5 | Price list on a QR code, with add-ons | "Your price list is a blurry photo on the wall." | todo |
@@ -22,6 +22,7 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 After day 8: continue "You asked, Claude built it" with viewer ideas (comments with BUILD), or a new series.
 
 ## Posted log
+- 2026-12-10 — Day 2 of 8: no-show fixer (reminder + confirm/cancel + waitlist refill) — format: single narrator (Liam; the last two posted reels were two-voice, and this story is a fast result → pain → fix run) — 23.5 s — videos/2026-12-10-day2-no-show-fixer.mp4 — scheduled 20:00 on IG, TikTok, YouTube. Hook: frame 0 = real tool, tap on "Can't make it" at 0.4 s, slot red at 0.6 s, refilled green at 2.4 s; pain beat cut to 3.5 s with a spinning empty chair, racing clock and NO-SHOW stamp. Target: beat Day 1 (IG skip 52%, TikTok avg watch 4.9 s) → IG skip <50%, TikTok avg >6 s.
 - 2026-12-09 — Day 1 of 8: digital loyalty card — format: conversation (Liam barber ↔ George as Claude; problem → ask → built) — 24.6 s — videos/2026-12-09-day1-loyalty-card.mp4 — scheduled 20:00 on IG, TikTok, YouTube. Hook: frame 0 = real loyalty card with a tap stamping 7→8, claim lands 1.0–2.8 s, pain line after. Target: IG skip <60%, TikTok avg watch >8 s.
 - 2026-12-08 — (extra, not a series day) "How Claude made the Moon what-if reel" tutorial — two voices (Liam + George) — videos/2026-12-08-how-claude-made-moon-reel.mp4 — scheduled for 2026-12-09 18:00 on IG, TikTok, YouTube. It does NOT count as the 2026-12-09 reel: Day 1 still gets made and posted at 20:00 that day.
 - 2026-12-08 — Series trailer (8 tools, one a day) — format: single narrator (Liam) — videos/2026-12-08-series-trailer-v13.mp4 — scheduled 20:00 on IG, TikTok, YouTube.
@@ -37,6 +38,7 @@ Windsor account IDs — just.prompt_it: Instagram `17841452924754364`, TikTok `_
 | 2026-12-08 | Series trailer (23.4 s) | 475 / 2.4 s / 0.8% | 109 / 75% / 5.7 s | List/announcement hook held people least (2.4 s on TikTok); IG skip 75%. Don't open on a list. |
 | 2026-12-09 18:00 | Moon reel tutorial, extra (52.9 s) | 473 / 5.0 s / 1.3% | 89 / 79% / 3.5 s | "How I made it" about AI/me: worst IG skip (79%) and shortest IG watch. Keep reels ~20 s and about the viewer's shop. |
 | 2026-12-09 20:00 | Day 1 loyalty card (24.6 s) | 476 / 4.9 s / 3.1% | 126 / **52%** / **6.3 s** | Frame 0 = real tool + tap WORKS: IG skip fell from 75–79% to 52% (beat the 60% target), best IG watch time and best TikTok full-watch (3.1%). But TikTok avg watch stuck at 4.9 s: people leave right after the hook, when the reel slows into the 3.6 s paper-card pain beat. Keep the pain beat short and keep the tool on screen. |
+| 2026-12-10 20:00 | Day 2 no-show fixer (23.5 s, narrator) | – | – | Frame 0 = tool + tap, refill event by 2.4 s, shorter pain beat. Check tomorrow against 52% IG skip / 4.9 s TikTok avg watch. |
 
 **Update (2026-12-10):** the tool-first hook fixed the first 3 s on IG. The new weak spot is seconds 3–7 (TikTok avg watch 4.9 s on every barber reel). Next target: IG skip under 50% and TikTok average watch over 6 s.
 - After the hook, go straight into a short, fast pain beat (≤ 2.5 s) that keeps moving, with an open loop ("watch the 3 o'clock") so the viewer waits for the payoff.
