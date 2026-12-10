@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blade & Brush · No-show fixer</title>
+<style>
+:root{--ink:#17130f;--cream:#f4ece0;--paper:#fbf7f0;--brass:#c89b4a;--muted:#8a7d6c;--red:#e2483a;--green:#2eaa50;--amber:#e09a2b;--line:#e5dacb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:400px;height:820px;overflow:hidden}
+body{font-family:"Inter Display",system-ui,sans-serif;background:var(--paper);color:var(--ink);position:relative}
+.serif{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+.view{position:absolute;inset:0}
+/* ---------- barber view ---------- */
+#barber{padding:20px 18px}
+#scroll{position:absolute;left:18px;right:18px;top:20px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--muted)}
+.brand{font-weight:900;font-size:19px;letter-spacing:.6px;color:var(--ink)}.brand span{color:var(--brass)}
+h1{margin-top:14px;font-size:31px;font-weight:900;line-height:1.02;letter-spacing:-.4px}h1 .serif{color:#a87a2c}
+.stats{display:flex;gap:8px;margin-top:14px}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 11px}
+.stat b{display:block;font-size:22px;font-weight:900;line-height:1.1}.stat span{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.5px}
+.stat.ns b{color:var(--green)}
+.rows{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.row{position:relative;display:flex;align-items:center;gap:12px;height:58px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 12px;overflow:hidden}
+.row .tm{width:50px;font-weight:900;font-size:16px}
+.row .who{flex:1;min-width:0}.row .who b{display:block;font-size:15px;font-weight:900;white-space:nowrap}.row .who span{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.pill{font-size:11px;font-weight:900;letter-spacing:.4px;padding:6px 9px;border-radius:20px;white-space:nowrap}
+.ok{background:#e3f4e7;color:#1f8a3e}.wait{background:#fbeed6;color:#a86a0f}.bad{background:var(--red);color:#fff}.new{background:var(--green);color:#fff}
+.row .flash{position:absolute;inset:0;border-radius:16px;pointer-events:none;opacity:0}
+.row .prog{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--green)}
+.wl{margin-top:14px;background:var(--ink);color:var(--cream);border-radius:20px;padding:14px 14px 10px}
+.wl .h{display:flex;justify-content:space-between;font-size:12px;font-weight:900;letter-spacing:1.6px;color:#b9ab97}
+.wl .p{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #2f271f;font-weight:800;font-size:15px}.wl .p:last-child{border:0}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:var(--ink);background:var(--brass)}
+.wl .p em{margin-left:auto;font-style:normal;font-size:12px;color:#b9ab97;font-weight:700}
+.wl .p.hot{color:#fff}.wl .p.hot em{color:#7fe09a}
+/* floating message (client side) */
+.msg{position:absolute;left:16px;right:16px;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:16px 16px 14px;box-shadow:7px 7px 0 var(--ink);opacity:0}
+.msg .from{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:var(--muted)}
+.msg .lg{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--brass);display:grid;place-items:center;font-weight:900;font-size:11px}
+.msg .tx{margin-top:10px;font-size:17px;font-weight:800;line-height:1.3}
+.msg .bt{display:flex;gap:8px;margin-top:12px}
+.msg .bt div{flex:1;text-align:center;padding:13px 6px;border-radius:14px;font-weight:900;font-size:15px}
+.yes{background:#e3f4e7;color:#1f8a3e}.no{background:#fde6e3;color:#c4392b}
+#toast{position:absolute;left:50%;top:120px;transform:translateX(-50%);background:var(--green);color:#fff;font-weight:900;font-size:17px;padding:12px 20px;border-radius:30px;white-space:nowrap;box-shadow:0 10px 24px rgba(46,170,80,.35);opacity:0}
+/* ---------- client phone view ---------- */
+#client{background:#efe7da;opacity:0}
+.ch{z-index:3;position:absolute;left:0;right:0;top:0;height:92px;background:#fbf7f0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:30px 18px 0}
+.ch .lg{width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--brass);display:grid;place-items:center;font-weight:900;font-size:13px}
+.ch b{font-size:17px;font-weight:900}.ch span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+#thread{position:absolute;left:16px;right:16px;top:110px}
+.day{text-align:center;font-size:12px;font-weight:800;color:var(--muted);margin:6px 0 12px}
+.b{max-width:86%;background:#fff;border-radius:20px 20px 20px 6px;padding:14px 16px;font-size:17px;font-weight:700;line-height:1.35;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.b small{display:block;margin-top:6px;font-size:11px;color:var(--muted);font-weight:800}
+.acts{display:flex;flex-direction:column;gap:9px;margin-top:12px;max-width:86%}
+.act{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:15px;font-weight:900;font-size:17px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.act.y{color:#1f8a3e}.act.n{color:#c4392b}
+.me{margin-left:auto;margin-top:14px;max-width:80%;background:var(--green);color:#fff;border-radius:20px 20px 6px 20px;padding:13px 16px;font-size:17px;font-weight:800;opacity:0}
+.cal{margin-left:auto;margin-top:8px;width:max-content;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:800;opacity:0}
+.typing{display:inline-flex;gap:5px;background:#fff;border-radius:20px;padding:14px 16px}.typing i{width:8px;height:8px;border-radius:50%;background:#b9ab97}
+#notif{position:absolute;left:12px;right:12px;top:-120px;background:rgba(30,25,20,.92);color:#fff;border-radius:20px;padding:13px 15px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:5}
+#notif .lg{width:40px;height:40px;border-radius:10px;background:var(--brass);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:12px;flex:none}
+#notif b{font-size:14px}#notif p{font-size:14px;color:#e8ddd0;font-weight:600;margin-top:2px}
+#tap{position:absolute;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.88);border:3px solid rgba(23,19,15,.85);box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;z-index:99;opacity:0}
+#rip{position:absolute;border-radius:50%;border:6px solid rgba(226,72,58,.85);pointer-events:none;z-index:98;opacity:0}
+</style>
+</head>
+<body>
+<div class="view" id="barber">
+ <div id="scroll">
+  <div class="top"><div class="brand">BLADE <span>&</span> BRUSH</div><div>Thu 11 Dec</div></div>
+  <h1>Today's chair, <span class="serif">full.</span></h1>
+  <div class="stats"><div class="stat"><span>BOOKED</span><b id="sBook">7</b></div><div class="stat"><span>CONFIRMED</span><b id="sConf">5</b></div><div class="stat ns"><span>NO-SHOWS</span><b>0</b></div></div>
+  <div class="rows" id="rows"></div>
+  <div class="wl" id="wl"><div class="h"><span>WAITLIST</span><span id="wlc">2 WAITING</span></div>
+   <div class="p" id="wJ"><div class="av">J</div>Jordan<em id="wJe">any slot after 2 pm</em></div>
+   <div class="p" id="wR"><div class="av" style="background:#9fc4e8">R</div>Ravi<em id="wRe">evenings</em></div>
+  </div>
+ </div>
+ <div class="msg" id="m1" style="top:190px"><div class="from"><div class="lg">B&amp;B</div>Blade &amp; Brush · reminder</div>
+  <div class="tx">Hey Theo 👋 Your skin fade is tomorrow at <b>3:00 PM</b>.</div>
+  <div class="bt"><div class="yes">✓ I'll be there</div><div class="no" id="m1no">✕ Can't make it</div></div></div>
+ <div class="msg" id="m2" style="top:470px"><div class="from"><div class="lg" style="background:#9fc4e8;color:var(--ink)">R</div>to Ravi · from your waitlist</div>
+  <div class="tx">A <b>5:30 PM</b> slot just opened at Blade &amp; Brush. Want it?</div>
+  <div class="bt"><div class="yes" id="m2yes">✓ Book it</div><div class="no">No thanks</div></div></div>
+ <div id="toast">✓ Chair refilled</div>
+</div>
+<div class="view" id="client">
+ <div class="ch"><div class="lg">B&amp;B</div><div><b>Blade &amp; Brush</b><span>Booking reminders</span></div></div>
+ <div id="thread">
+  <div class="day">Wed 8:00 PM</div>
+  <div class="typing" id="typ"><i></i><i></i><i></i></div>
+  <div class="b" id="rb" style="display:none">Hey Marco 👋 Reminder: your <b>skin fade</b> with Dino is tomorrow at <b>12:30 PM</b>.<small>Tap one, it takes a second.</small></div>
+  <div class="acts" id="acts" style="opacity:0"><div class="act y" id="cYes">✓ I'll be there</div><div class="act n">✕ Can't make it</div></div>
+  <div class="me" id="me">Confirmed ✓ See you at 12:30!</div>
+  <div class="cal" id="cal">📅 Added to your calendar</div>
+ </div>
+ <div id="notif"><div class="lg">B&amp;B</div><div><b>Blade &amp; Brush</b><p>Reminder: your cut is tomorrow, 12:30 PM</p></div></div>
+</div>
+<div id="tap"></div><div id="rip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const ROWS=[['10:00','Alex','Skin fade','ok'],['11:00','Sam','Beard trim','ok'],['12:30','Marco','Skin fade','wait'],['15:00','Theo','Skin fade','wait'],['16:00','Dan','Taper','ok'],['17:30','Leo','Cut + beard','ok'],['18:30','Kofi','Buzz cut','ok']];
+ROWS.forEach((r,i)=>$('rows').insertAdjacentHTML('beforeend',`<div class="row" id="r${i}"><div class="flash"></div><div class="tm">${r[0]}</div><div class="who"><b>${r[1]}</b><span>${r[2]}</span></div><div class="pill ${r[3]}">${r[3]=='ok'?'✓ CONFIRMED':'REMINDER SENT'}</div><div class="prog"></div></div>`));
+const cl=x=>Math.max(0,Math.min(1,x));const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=x=>{x=cl(x);return 1+Math.sin(x*Math.PI)*0.12};
+function center(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function cursor(t,target,T,from=[150,170]){
+  const [tx,ty]=center(target);const sx=tx+from[0],sy=ty+from[1];
+  const k=ease((t-(T-0.5))/0.5);const x=sx+(tx-sx)*k,y=sy+(ty-sy)*k;
+  const press=(t>T&&t<T+0.12)?0.8:1;const a=cl((t-(T-0.6))/0.1)*(t>T+0.7?Math.max(0,1-(t-T-0.7)/0.2):1);
+  const c=$('tap');c.style.opacity=a;c.style.left=(x-30)+'px';c.style.top=(y-30)+'px';c.style.transform=`scale(${press})`;
+  const r=$('rip');const rk=(t-T)/0.45;if(rk>0&&rk<1){const s=36+rk*140;r.style.opacity=1-rk;r.style.width=r.style.height=s+'px';r.style.left=(tx-s/2)+'px';r.style.top=(ty-s/2)+'px'}else r.style.opacity=0;
+}
+function setRow(i,state,k){ // state: wait|ok|cancel|offer|filled
+  const r=$('r'+i),p=r.querySelector('.pill'),w=r.querySelector('.who'),f=r.querySelector('.flash'),pr=r.querySelector('.prog');
+  const base=ROWS[i];f.style.opacity=0;pr.style.width=0;r.style.transform='none';r.style.borderColor='';r.style.background='#fff';
+  if(state=='wait'){p.className='pill wait';p.textContent='REMINDER SENT';w.innerHTML=`<b>${base[1]}</b><span>${base[2]}</span>`}
+  if(state=='ok'){p.className='pill ok';p.textContent='✓ CONFIRMED';w.innerHTML=`<b>${base[1]}</b><span>${base[2]}</span>`}
+  if(state=='cancel'||state=='offer'){p.className='pill bad';p.textContent=state=='cancel'?'CANCELLED':'OFFERING…';
+    w.innerHTML=state=='cancel'?`<b style="color:#c4392b;text-decoration:line-through">${base[1]}</b><span>Slot open · chair empty</span>`:`<b>Slot open</b><span>Texting your waitlist…</span>`;
+    r.style.borderColor='var(--red)';r.style.background='#fff4f2';f.style.background='var(--red)';f.style.opacity=state=='cancel'?0.35*(1-ease(k)):0;
+    if(state=='cancel')r.style.transform=`translateX(${Math.sin(k*Math.PI*6)*6*(1-k)}px)`;
+    if(state=='offer'){pr.style.background='var(--red)';pr.style.width=(100*ease(k))+'%'}}
+  if(state=='filled'){const who=k.who;p.className='pill new';p.textContent='✓ REFILLED';w.innerHTML=`<b>${who}</b><span>${base[2]} · from waitlist</span>`;
+    r.style.borderColor='var(--green)';r.style.background='#effaf1';f.style.background='var(--green)';f.style.opacity=0.45*(1-ease(k.k/0.6));r.style.transform=`scale(${pop(k.k/0.4)})`}
+}
+function reset(){ROWS.forEach((r,i)=>setRow(i,r[3],0));['m1','m2','toast'].forEach(i=>{$(i).style.opacity=0;$(i).style.transform='none'});
+  $('tap').style.opacity=0;$('rip').style.opacity=0;$('scroll').style.transform='none';$('client').style.opacity=0;$('barber').style.opacity=1;
+  $('sConf').textContent='5';$('wJ').className='p';$('wR').className='p';$('wJe').textContent='any slot after 2 pm';$('wRe').textContent='evenings';$('wlc').textContent='2 WAITING';$('wJ').style.display='';$('wR').style.display=''}
+function msgIn(el,t,t0,t1){ // pop in at t0, slide/fade out at t1
+  const a=back((t-t0)/0.35),o=ease((t-t1)/0.3);
+  el.style.opacity=cl((t-t0)/0.1)*(1-o);el.style.transform=`translateY(${o*120}px) scale(${0.85+0.15*Math.max(0,a)}) rotate(${-1.5*(1-o)}deg)`}
+function toast(t,t0,txt,top){const k=back((t-t0)/0.35);const e=$('toast');e.style.top=top+'px';e.textContent=txt;e.style.opacity=cl((t-t0)/0.1);e.style.transform=`translateX(-50%) scale(${t>t0?Math.max(0.1,k):0.1})`}
+window.frameAt=function(mode,t){
+  reset();document.querySelector('h1').style.display=mode==='hook'?'none':'';
+  if(mode==='hook'){ // Theo cancels 3:00 -> chair empties -> Jordan from waitlist fills it
+    msgIn($('m1'),t,-1,0.62); if(t<0.95)cursor(t,$('m1no'),0.38,[110,150]);
+    if(t>0.62&&t<1.55)setRow(3,'cancel',(t-0.62)/0.9);
+    if(t>=1.55&&t<2.38)setRow(3,'offer',(t-1.55)/0.8);
+    if(t>=2.38){setRow(3,'filled',{who:'Jordan',k:t-2.38});$('wJ').style.display='none';$('wlc').textContent='1 WAITING';toast(t,2.5,'✓ Chair refilled',205)}
+  }
+  if(mode==='remind'){ // client side: reminder arrives, Marco taps "I'll be there"
+    $('barber').style.opacity=0;$('client').style.opacity=1;
+    const n=$('notif');const nk=back((t-0.05)/0.4),no=ease((t-1.0)/0.3);n.style.top=(-120+240*nk-240*no)+'px';
+    $('typ').style.display=t<0.95?'inline-flex':'none';[...$('typ').children].forEach((d,i)=>d.style.transform=`translateY(${-4*Math.max(0,Math.sin(t*9-i*0.9))}px)`);
+    const rb=$('rb');rb.style.display=t>=0.95?'block':'none';const bk=back((t-0.95)/0.35);rb.style.transform=`scale(${0.8+0.2*Math.max(0,bk)})`;rb.style.transformOrigin='left bottom';
+    const ak=ease((t-1.55)/0.35);$('acts').style.opacity=ak;$('acts').style.transform=`translateY(${(1-ak)*20}px)`;
+    const T=3.3;cursor(t,$('cYes'),T,[130,150]);
+    const y=$('cYes');if(t>T){const k=ease((t-T)/0.2);y.style.background=`rgba(46,170,80,${k})`;y.style.color=k>0.5?'#fff':'#1f8a3e';y.style.transform=`scale(${pop((t-T)/0.3)})`}else{y.style.background='#fff';y.style.color='#1f8a3e';y.style.transform='none'}
+    const mk=back((t-T-0.3)/0.35);$('me').style.opacity=cl((t-T-0.3)/0.1);$('me').style.transform=`scale(${t>T+0.3?Math.max(0.1,mk):0.1})`;$('me').style.transformOrigin='right bottom';
+    const ck=ease((t-T-0.65)/0.3);$('cal').style.opacity=ck;$('cal').style.transform=`translateY(${(1-ck)*12}px)`;
+    $('thread').style.transform=`translateY(${-100*ease((t-3.5)/0.6)}px)`;
+  }
+  if(mode==='refill'){ // Leo cancels 5:30 -> waitlist Ravi gets a text -> taps Book it -> refilled
+    const sc=-120*ease((t-0.05)/0.6);$('scroll').style.transform=`translateY(${sc}px)`;
+    if(t>0.35&&t<1.25)setRow(5,'cancel',(t-0.35)/0.9);
+    if(t>=1.25&&t<2.62){setRow(5,'offer',(t-1.25)/1.3);$('wR').className='p hot';$('wRe').textContent='offer sent ✉'}
+    msgIn($('m2'),t,1.45,2.85); if(t>1.6&&t<3.2)cursor(t,$('m2yes'),2.55,[120,150]);
+    if(t>=2.62){setRow(5,'filled',{who:'Ravi',k:t-2.62});$('wR').style.display='none';$('wlc').textContent='1 WAITING';toast(t,2.95,'✓ 5:30 refilled',330)}
+  }
+};
+window.frameAt('hook',0);
+</script>
+</body>
+</html>

@@ -33,10 +33,14 @@ Windsor account IDs — just.prompt_it: Instagram `17841452924754364`, TikTok `_
 
 | Posted | Reel | TikTok views / avg watch / full-watch | IG views / skip <3s / avg watch | Lesson |
 |---|---|---|---|---|
-| 2026-12-07 | Barber shop website (26.7 s) | 496 / 4.9 s / 0.4% | 157 / 76% / 5.4 s | Opened on text, not on the result. 3 in 4 swipe away before 3 s. |
-| 2026-12-08 | Series trailer (23.4 s) | 472 / 2.4 s / 0.8% | 99 / 72% / 5.8 s | List/announcement hook held people even less (2.4 s on TikTok). IG skip improved a little (72%) but still far over target. |
-| 2026-12-09 18:00 | Moon reel tutorial, extra (52.9 s) | 82 / 3.8 s / 0% | 0 / – / – (IG insights not in yet) | Long "how I made it" about AI/me, not the viewer: lowest reach so far and nobody finished it. Keep reels ~20–25 s and about the viewer's shop. |
-| 2026-12-09 20:00 | Day 1 loyalty card (24.6 s) | – | – | First reel with frame 0 = real tool + tap. Check tomorrow against 76% IG skip / 4.9 s TikTok avg watch. |
+| 2026-12-07 | Barber shop website (26.7 s) | 499 / 4.9 s / 0.4% | 159 / 76% / 5.3 s | Opened on text, not on the result. 3 in 4 swipe away before 3 s. |
+| 2026-12-08 | Series trailer (23.4 s) | 475 / 2.4 s / 0.8% | 109 / 75% / 5.7 s | List/announcement hook held people least (2.4 s on TikTok); IG skip 75%. Don't open on a list. |
+| 2026-12-09 18:00 | Moon reel tutorial, extra (52.9 s) | 473 / 5.0 s / 1.3% | 89 / 79% / 3.5 s | "How I made it" about AI/me: worst IG skip (79%) and shortest IG watch. Keep reels ~20 s and about the viewer's shop. |
+| 2026-12-09 20:00 | Day 1 loyalty card (24.6 s) | 476 / 4.9 s / 3.1% | 126 / **52%** / **6.3 s** | Frame 0 = real tool + tap WORKS: IG skip fell from 75–79% to 52% (beat the 60% target), best IG watch time and best TikTok full-watch (3.1%). But TikTok avg watch stuck at 4.9 s: people leave right after the hook, when the reel slows into the 3.6 s paper-card pain beat. Keep the pain beat short and keep the tool on screen. |
+
+**Update (2026-12-10):** the tool-first hook fixed the first 3 s on IG. The new weak spot is seconds 3–7 (TikTok avg watch 4.9 s on every barber reel). Next target: IG skip under 50% and TikTok average watch over 6 s.
+- After the hook, go straight into a short, fast pain beat (≤ 2.5 s) that keeps moving, with an open loop ("watch the 3 o'clock") so the viewer waits for the payoff.
+- Reel ~20–21 s.
 
 **What this says (2026-12-09):** reach is fine (≈500 TikTok views each), the first 3 seconds are not. Target for the next reels: IG skip rate under 60% and TikTok average watch time over 8 s.
 - Frame 0 = the finished tool already working (a tap and a result on screen), not a title card or a list.
