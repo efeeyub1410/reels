@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blade & Brush · Takings</title>
+<style>
+:root{--ink:#17130f;--cream:#f4ece0;--paper:#fbf7f0;--brass:#c89b4a;--muted:#8a7d6c;--red:#e2483a;--green:#2eaa50;--line:#e5dacb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:400px;height:820px;overflow:hidden}
+body{font-family:"Inter Display","Inter",system-ui,sans-serif;background:var(--paper);color:var(--ink);position:relative}
+.serif{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+.view{position:absolute;inset:0}
+#app{padding:0 16px}
+#scroll{position:absolute;left:16px;right:16px;top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;height:30px}
+.brand{font-weight:900;font-size:18px;letter-spacing:.6px}.brand span{color:var(--brass)}
+.wk{font-size:12px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 10px}
+.hero{position:relative;margin-top:10px;background:var(--ink);color:var(--cream);border-radius:22px;padding:14px 16px 12px;overflow:hidden}
+.hero .lbl{display:flex;justify-content:space-between;font-size:11px;font-weight:900;letter-spacing:1.6px;color:#b9ab97}
+.hero .lbl em{font-style:normal;color:#7fe09a}
+.tot{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.tot b{font-size:58px;font-weight:900;letter-spacing:-1.5px;line-height:1.05;font-variant-numeric:tabular-nums}
+.tot .plus{font-size:20px;font-weight:900;color:#7fe09a;opacity:0}
+.hrow{display:flex;align-items:flex-end;gap:12px;margin-top:6px}
+.mini{flex:1;display:flex;align-items:flex-end;gap:6px;height:58px}
+.mini div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.mini i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:#4a3f33}
+.mini i.today{background:var(--brass)}
+.mini span{font-size:9px;font-weight:900;color:#8f826f}
+.hs{display:flex;flex-direction:column;gap:5px;width:104px}
+.hs p{background:#2a231c;border-radius:10px;padding:5px 9px;font-size:10px;font-weight:900;letter-spacing:.8px;color:#a89a86}
+.hs p b{display:block;font-size:16px;color:var(--cream);letter-spacing:0;font-variant-numeric:tabular-nums}
+.hero .flash{position:absolute;inset:0;background:var(--green);opacity:0;pointer-events:none;border-radius:22px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;font-size:11px;font-weight:900;letter-spacing:1.6px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.svc{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:9px 10px 8px;box-shadow:3px 3px 0 var(--ink);height:64px}
+.svc b{display:block;font-size:14px;font-weight:900;line-height:1.1}
+.svc span{display:block;margin-top:5px;font-size:17px;font-weight:900;color:#a87a2c}
+.svc.hot{background:var(--green);color:#fff}.svc.hot span{color:#fff}
+.tips{display:flex;gap:8px;align-items:center;margin-top:10px}
+.tip{flex:1;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:9px 0;font-size:16px;font-weight:900;box-shadow:3px 3px 0 var(--ink)}
+.tip.hot{background:var(--green);color:#fff}
+.tog{display:flex;background:#efe6d8;border-radius:14px;padding:3px;gap:2px}
+.tog div{padding:8px 10px;border-radius:11px;font-size:13px;font-weight:900;color:var(--muted)}
+.tog div.on{background:var(--ink);color:var(--cream)}
+.log{display:flex;flex-direction:column;gap:7px}
+.it{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;height:50px;padding:0 12px}
+.it .tm{width:58px;font-size:12px;font-weight:800;color:var(--muted)}
+.it .nm{flex:1;font-size:15px;font-weight:900}
+.it .pm{font-size:10px;font-weight:900;letter-spacing:.6px;padding:4px 7px;border-radius:10px;background:#efe6d8;color:var(--muted)}
+.it .am{width:54px;text-align:right;font-size:16px;font-weight:900}
+.it.new{border-color:var(--green);background:#effaf1}
+#toast{position:absolute;left:50%;background:var(--green);color:#fff;font-weight:900;font-size:16px;padding:11px 18px;border-radius:30px;white-space:nowrap;box-shadow:0 10px 24px rgba(46,170,80,.35);opacity:0;z-index:20}
+#fly{position:absolute;font-size:22px;font-weight:900;color:var(--green);opacity:0;z-index:30;text-shadow:0 2px 0 #fff}
+/* week view */
+#week{background:var(--paper);opacity:0;padding:14px 16px}
+.wtot{margin-top:12px;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink)}
+.wtot .lbl{font-size:11px;font-weight:900;letter-spacing:1.6px;color:var(--muted)}
+.wtot b{display:block;font-size:64px;font-weight:900;letter-spacing:-1.5px;line-height:1.05;font-variant-numeric:tabular-nums}
+.wtot .sub{display:flex;gap:6px;margin-top:6px}
+.wtot .sub span{font-size:11px;font-weight:900;padding:5px 8px;border-radius:10px;background:#efe6d8;color:#5e5446}
+.delta{position:absolute;right:22px;top:150px;background:var(--green);color:#fff;font-weight:900;font-size:20px;padding:9px 14px;border-radius:16px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);opacity:0}
+.chart{position:relative;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;height:258px;padding:16px 12px 34px}
+.bars{position:absolute;left:14px;right:14px;bottom:34px;top:40px;display:flex;align-items:flex-end;gap:9px}
+.bars div{flex:1;position:relative;height:100%;display:flex;align-items:flex-end}
+.bars i{display:block;width:100%;border-radius:9px 9px 3px 3px;background:#d9cbb6}
+.bars i.best{background:var(--brass)}
+.bars em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-size:11px;font-weight:900;color:var(--ink)}
+.days{position:absolute;left:14px;right:14px;bottom:10px;display:flex;gap:9px}
+.days span{flex:1;text-align:center;font-size:11px;font-weight:900;color:var(--muted)}
+.chart .h{font-size:11px;font-weight:900;letter-spacing:1.6px;color:var(--muted)}
+.guess{position:absolute;right:14px;top:10px;background:#fde6e3;color:#c4392b;font-size:13px;font-weight:900;padding:6px 10px;border-radius:10px;opacity:0}
+.guess s{position:absolute;left:6px;right:6px;top:50%;height:3px;background:var(--red);transform-origin:left center}
+.wtot{position:relative}
+.bestc{position:absolute;background:var(--ink);color:var(--cream);font-size:11px;font-weight:900;padding:5px 8px;border-radius:9px;opacity:0;white-space:nowrap}
+#tap{position:absolute;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.9);border:3px solid rgba(23,19,15,.85);box-shadow:0 6px 18px rgba(0,0,0,.3);pointer-events:none;z-index:99;opacity:0}
+#rip{position:absolute;border-radius:50%;border:6px solid rgba(226,72,58,.85);pointer-events:none;z-index:98;opacity:0}
+</style>
+</head>
+<body>
+<div class="view" id="app">
+ <div id="scroll">
+  <div class="top"><div class="brand">BLADE <span>&</span> BRUSH</div><div class="wk">Week · Dec 5–11</div></div>
+  <div class="hero" id="hero"><div class="flash" id="hflash"></div>
+   <div class="lbl"><span>THIS WEEK</span><em id="hcount">✓ COUNTED</em></div>
+   <div class="tot"><b id="tot">$1,205</b><span class="plus" id="plus">+$35</span></div>
+   <div class="hrow">
+    <div class="mini" id="mini"></div>
+    <div class="hs"><p>CUTS<b id="cuts">41</b></p><p>TIPS<b id="tipsN">$186</b></p></div>
+   </div>
+  </div>
+  <div class="sec"><span>TAP A CUT</span><span>CARD · CASH</span></div>
+  <div class="grid">
+   <div class="svc" id="sSkin"><b>Skin fade</b><span>$35</span></div>
+   <div class="svc" id="sTaper"><b>Taper</b><span>$30</span></div>
+   <div class="svc" id="sCB"><b>Cut + beard</b><span>$45</span></div>
+   <div class="svc"><b>Beard trim</b><span>$20</span></div>
+   <div class="svc"><b>Kids cut</b><span>$20</span></div>
+   <div class="svc"><b>Buzz cut</b><span>$18</span></div>
+  </div>
+  <div class="tips"><div class="tog"><div id="tCash" class="on">Cash</div><div id="tCard">Card</div></div>
+   <div class="tip" id="tp5">+$5</div><div class="tip" id="tp10">+$10</div><div class="tip" id="tp20">+$20</div></div>
+  <div class="sec"><span>TODAY · FRI</span><span id="todayT">$175</span></div>
+  <div class="log" id="log"></div>
+ </div>
+ <div id="toast">✓ Counted</div>
+ <div id="fly">+$35</div>
+</div>
+<div class="view" id="week">
+ <div class="top"><div class="brand">BLADE <span>&</span> BRUSH</div><div class="wk">Your week</div></div>
+ <div class="wtot" id="wtot"><div class="lbl">YOU MADE THIS WEEK</div><div class="guess" id="guess">Your guess $900<s id="gs"></s></div><b id="wnum">$0</b>
+  <div class="sub"><span>42 cuts</span><span>$196 tips</span><span>cash + card</span></div></div>
+ <div class="delta" id="delta">+$340</div>
+ <div class="chart" id="chart"><div class="h">BY DAY</div>
+  <div class="bars" id="bars"></div><div class="days" id="days"></div>
+  <div class="bestc" id="bestc">★ Best day · Sat $310</div>
+ </div>
+</div>
+<div id="tap"></div><div id="rip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));const ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=x=>{x=cl(x);return 1+Math.sin(x*Math.PI)*0.12};
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const DAYS=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];const VAL=[310,0,140,165,190,225,210];
+DAYS.forEach((d,i)=>{$('mini').insertAdjacentHTML('beforeend',`<div><i id="mb${i}" class="${i==6?'today':''}"></i><span>${d[0]}</span></div>`);
+ $('bars').insertAdjacentHTML('beforeend',`<div><i id="wb${i}" class="${i==0?'best':''}"></i><em id="we${i}"></em></div>`);
+ $('days').insertAdjacentHTML('beforeend',`<span>${d}</span>`)});
+const LOG=[['3:40 PM','Taper','CARD',30],['2:55 PM','Skin fade','CASH',35],['1:30 PM','Cut + beard','CARD',45],['12:10 PM','Kids cut','CASH',20],['11:00 AM','Skin fade','CARD',35]];
+function renderLog(extra){const L=extra?[extra,...LOG]:LOG;$('log').innerHTML=L.map((r,i)=>`<div class="it ${extra&&i==0?'new':''}" id="li${i}"><div class="tm">${r[0]}</div><div class="nm">${r[1]}</div><div class="pm">${r[2]}</div><div class="am">+$${r[3]}</div></div>`).join('')}
+function center(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function cursor(t,target,T,from=[150,170],out=0.7){
+  const [tx,ty]=center(target);const sx=tx+from[0],sy=ty+from[1];
+  const k=ease((t-(T-0.5))/0.5);const x=sx+(tx-sx)*k,y=sy+(ty-sy)*k;
+  const press=(t>T&&t<T+0.12)?0.8:1;const a=cl((t-(T-0.6))/0.1)*(t>T+out?Math.max(0,1-(t-T-out)/0.2):1);
+  if(a<=0)return;const c=$('tap');c.style.opacity=a;c.style.left=(x-30)+'px';c.style.top=(y-30)+'px';c.style.transform=`scale(${press})`;
+  const r=$('rip');const rk=(t-T)/0.45;if(rk>0&&rk<1){const s=36+rk*140;r.style.opacity=1-rk;r.style.width=r.style.height=s+'px';r.style.left=(tx-s/2)+'px';r.style.top=(ty-s/2)+'px'}else r.style.opacity=0;
+}
+function setMini(today){const mx=320;VAL.forEach((v,i)=>{const vv=i==6?today:v;$('mb'+i).style.height=Math.max(3,vv/mx*44)+'px'})}
+function press(el,t,T){if(t>T){const k=(t-T);el.classList.toggle('hot',k<0.55);el.style.transform=`scale(${k<0.12?0.93:pop((k-0.12)/0.3)})`}}
+function fly(t,T,txt,el){const k=(t-T)/0.7;if(k<0||k>1)return;const [x,y]=center(el);const f=$('fly');f.textContent=txt;f.style.opacity=k<0.75?1:1-(k-0.75)/0.25;
+  const [tx,ty]=center($('tot'));f.style.left=(x+(tx+60-x)*ease(k)-24)+'px';f.style.top=(y+(ty-y)*ease(k)-16-Math.sin(k*Math.PI)*40)+'px';f.style.transform=`scale(${1.3-0.3*k})`}
+function total(t,a,b,T0,T1){const k=ease((t-T0)/(T1-T0));$('tot').textContent=fmt(a+(b-a)*k);
+  const pk=t>T1?pop((t-T1)/0.3):1;$('tot').style.display='inline-block';$('tot').style.transform=`scale(${pk})`;$('tot').style.transformOrigin='left bottom';
+  if(t>T1){$('hflash').style.opacity=0.55*(1-ease((t-T1)/0.6))}}
+function toast(t,t0,txt,top){const k=back((t-t0)/0.35);const e=$('toast');e.style.top=top+'px';e.textContent=txt;e.style.opacity=cl((t-t0)/0.1);e.style.transform=`translateX(-50%) scale(${t>t0?Math.max(0.1,k):0.1})`}
+function reset(){$('app').style.opacity=1;$('week').style.opacity=0;$('scroll').style.transform='none';['tap','rip','toast','fly','plus'].forEach(i=>$(i).style.opacity=0);
+  document.querySelectorAll('.svc,.tip').forEach(e=>{e.classList.remove('hot');e.style.transform='none'});$('hflash').style.opacity=0;$('hcount').style.opacity=0;
+  $('tCash').className='on';$('tCard').className='';$('tCash').style.transform=$('tCard').style.transform='none'}
+window.frameAt=function(mode,t){
+  reset();
+  if(mode==='hook'){ // tap Skin fade -> +$35 flies up -> total races 1,205 -> 1,240 and locks; today's bar grows
+    $('tot').textContent='$1,205';$('cuts').textContent='41';$('tipsN').textContent='$196';$('todayT').textContent='$175';setMini(175);renderLog();
+    const T=0.32;cursor(t,$('sSkin'),T,[90,150],0.9);press($('sSkin'),t,T);fly(t,T+0.05,'+$35',$('sSkin'));
+    total(t,1205,1240,T+0.25,1.15);
+    if(t>T+0.25){const k=ease((t-T-0.25)/0.9);setMini(175+35*k);$('cuts').textContent=t>1.15?'42':'41';$('todayT').textContent=fmt(175+35*k)}
+    if(t>1.15){$('hcount').style.opacity=cl((t-1.15)/0.15);renderLog(['4:12 PM','Skin fade','CARD',35]);const r=$('li0');const k=back((t-1.15)/0.35);r.style.transform=`scale(${Math.max(0.2,k)})`;r.style.opacity=cl((t-1.15)/0.1)}
+    $('plus').style.opacity=t>1.15?cl((t-1.15)/0.12)*(1-cl((t-2.6)/0.3)):0;
+    if(t>2.05)toast(t,2.05,'✓ Counted · Skin fade $35',262);
+  }
+  if(mode==='tap'){ // scroll to the grid, tap Cut + beard, row lands in today's log, total ticks
+    $('tot').textContent='$1,150';$('cuts').textContent='39';$('tipsN').textContent='$186';$('todayT').textContent='$120';setMini(120);renderLog();
+    const sc=-150*ease((t-0.05)/0.7);$('scroll').style.transform=`translateY(${sc}px)`;
+    const T=1.05;cursor(t,$('sCB'),T,[-120,160],0.9);press($('sCB'),t,T);fly(t,T+0.05,'+$45',$('sCB'));
+    total(t,1150,1195,T+0.25,T+0.9);
+    if(t>T+0.25){const k=ease((t-T-0.25)/0.65);$('todayT').textContent=fmt(120+45*k);setMini(120+45*k)}
+    if(t>T+0.9){$('cuts').textContent='40';renderLog(['3:58 PM','Cut + beard','CARD',45]);const r=$('li0');const k=back((t-T-0.9)/0.35);r.style.transform=`scale(${Math.max(0.2,k)})`;r.style.opacity=cl((t-T-0.9)/0.1)}
+    if(t>2.35)toast(t,2.35,"✓ Counted",380);
+  }
+  if(mode==='tips'){ // flip Cash -> Card, tap +$10 tip, tips counter ticks
+    $('tot').textContent='$1,195';$('cuts').textContent='40';$('tipsN').textContent='$186';$('todayT').textContent='$165';setMini(165);renderLog(['3:58 PM','Cut + beard','CARD',45]);
+    $('scroll').style.transform='translateY(-150px)';
+    const T1=1.75;cursor(t,$('tCard'),T1,[110,170],0.25);
+    if(t>T1){$('tCash').className='';$('tCard').className='on';$('tCard').style.transform=`scale(${pop((t-T1)/0.3)})`}
+    const T2=2.45;if(t>T1+0.25)cursor(t,$('tp10'),T2,[-110,-10],0.9);press($('tp10'),t,T2);fly(t,T2+0.05,'+$10 tip',$('tp10'));
+    total(t,1195,1205,T2+0.25,T2+0.8);
+    if(t>T2+0.25){const k=ease((t-T2-0.25)/0.55);$('tipsN').textContent=fmt(186+10*k);$('todayT').textContent=fmt(165+10*k);setMini(165+10*k)}
+    if(t>T2+0.8){renderLog(['4:01 PM','Tip','CARD',10]);const r=$('li0');const k=back((t-T2-0.8)/0.35);r.style.transform=`scale(${Math.max(0.2,k)})`;r.style.opacity=cl((t-T2-0.8)/0.1)}
+  }
+  if(mode==='week'){ // week view: bars rise, total races to $1,240 and locks, guess line drops, +$340
+    $('app').style.opacity=0;$('week').style.opacity=1;const mx=330,H=184;
+    VAL.forEach((v,i)=>{const k=ease((t-0.15-i*0.13)/0.45);$('wb'+i).style.height=(v?Math.max(4,v/mx*H*k):4)+'px';
+      const e=$('we'+i);e.textContent=v?'$'+v:'closed';e.style.bottom=((v?v/mx*H*k:4)+6)+'px';e.style.opacity=cl((t-0.4-i*0.13)/0.2)});
+    const T0=0.3,T1=2.2;const k=ease((t-T0)/(T1-T0));$('wnum').textContent=fmt(1240*k);
+    $('wnum').style.transform=`scale(${t>T1?pop((t-T1)/0.3):1})`;$('wnum').style.transformOrigin='left bottom';$('wnum').style.color=t>T1?'#1f8a3e':'';
+    const g=$('guess');const gk=back((t-2.75)/0.35);g.style.opacity=cl((t-2.75)/0.1);g.style.transform=`scale(${t>2.75?Math.max(0.1,gk):0.1})`;
+    $('gs').style.transform=`scaleX(${ease((t-3.05)/0.25)})`;
+    const d=$('delta');const dk=back((t-3.3)/0.35);d.style.opacity=cl((t-3.3)/0.1);d.style.transform=`scale(${t>3.3?Math.max(0.1,dk):0.1}) rotate(-4deg)`;
+    const b=$('bestc');const bk=back((t-1.3)/0.35);b.style.opacity=cl((t-1.3)/0.1);b.style.left='68px';b.style.top='40px';b.style.transform=`scale(${t>1.3?Math.max(0.1,bk):0.1})`;b.style.transformOrigin='left center';
+  }
+};
+window.frameAt('hook',0);
+</script>
+</body>
+</html>
