@@ -1,0 +1,113 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f4ece0}
+body{font-family:"Inter Display","Inter",sans-serif;color:#17130f;position:relative}
+#bg{position:absolute;inset:-60px;background:radial-gradient(circle,#d6cab8 2.4px,transparent 2.8px) 0 0/44px 44px,radial-gradient(ellipse at 50% 45%,#f7f0e5 40%,#e6d8c3 100%)}
+.x{position:absolute;color:#e2483a;font:900 34px "Inter Display"}
+#world{position:absolute;inset:0;perspective:2200px;perspective-origin:540px 900px}
+#phone{position:absolute;left:0;top:0;width:424px;height:664px;transform-origin:212px 0;border-radius:44px;background:#17130f;padding:12px;box-shadow:9px 9px 0 #17130f}
+#phone iframe{width:400px;height:640px;border:0;border-radius:33px;display:block;background:#fbf7f0}
+#glare{position:absolute;inset:12px;border-radius:33px;overflow:hidden;pointer-events:none}
+#glare i{position:absolute;top:-20%;width:90px;height:140%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:rotate(14deg)}
+#over,#bits{position:absolute;inset:0;width:1080px;height:1920px;overflow:visible}
+.cap{position:absolute;left:60px;top:0;width:980px;white-space:nowrap}
+.w{position:absolute;font-weight:900;letter-spacing:-2px;line-height:1}
+.s{font-family:"Lora",serif;font-style:italic;font-weight:700;color:#e2483a;letter-spacing:-1px}
+#day{position:absolute;right:56px;top:64px;background:#17130f;color:#f4ece0;font:700 22px "DejaVu Sans Mono";padding:10px 18px;border-radius:24px}
+#ask{position:absolute;left:80px;top:0;width:920px;height:520px;border-radius:44px;background:#241f1b;border:6px solid #17130f;box-shadow:16px 16px 0 #17130f;padding:38px 44px;color:#f5f0e8}
+#ask .h{display:flex;align-items:center;gap:16px;font-weight:700;font-size:34px}
+#ask .h i{width:46px;height:46px;border-radius:50%;background:#d97757;display:grid;place-items:center;font:normal 26px "DejaVu Sans";color:#fff}
+#ask p{font-weight:700;font-size:53px;line-height:1.24;margin-top:24px;letter-spacing:-.5px}
+#snd{position:absolute;right:34px;bottom:32px;width:88px;height:88px;border-radius:50%;background:#d97757;color:#fff;font:900 48px "DejaVu Sans";display:grid;place-items:center}
+.stamp{position:absolute;font:900 112px "Roboto";font-stretch:75%;color:#1f9a43;border:11px solid #1f9a43;border-radius:20px;padding:2px 30px;line-height:1.12;background:#fbf7f0ee;white-space:nowrap}
+#bub{position:absolute;background:#fff;border:6px solid #17130f;border-radius:40px 40px 40px 8px;box-shadow:9px 9px 0 #17130f;font-weight:900;font-size:50px;padding:24px 34px;white-space:nowrap;letter-spacing:-1px}
+#bub i{position:absolute;left:22px;top:50%;height:11px;background:#e2483a;border-radius:6px}
+#build{position:absolute;left:60px;top:272px;background:#c89b4a;border:7px solid #17130f;border-radius:34px;box-shadow:16px 16px 0 #17130f;font:900 290px "Roboto";font-stretch:75%;line-height:1.02;padding:0 48px}
+#bar{position:absolute;left:60px;top:745px;width:960px;height:112px;border-radius:56px;background:#fbf7f0;border:5px solid #17130f;box-shadow:9px 9px 0 #17130f;font-weight:700;font-size:42px;line-height:102px;padding-left:124px}
+#bar b{position:absolute;left:18px;top:17px;width:68px;height:68px;border-radius:50%;background:#17130f;color:#fff;font-size:24px;line-height:66px;text-align:center}
+#bar u{position:absolute;right:16px;top:15px;width:72px;height:72px;border-radius:50%;background:#e2483a;color:#fff;text-decoration:none;font:900 38px/70px "DejaVu Sans";text-align:center}
+#fg,#fr{position:absolute;border-radius:50%;opacity:0}
+#fg{width:88px;height:88px;background:#fffffff0;border:5px solid #17130f;box-shadow:0 10px 24px #0005}#fr{border:9px solid #e2483a}
+</style>
+<div id="bg"></div><div id="xs"></div>
+<div id="world"><div id="phone"><iframe id="app" src="site/index.html"></iframe><div id="glare"><i id="gl"></i></div></div></div>
+<svg id="bits" viewBox="0 0 1080 1920"></svg><svg id="over" viewBox="0 0 1080 1920"></svg>
+<div id="caps"></div><div id="ask"><div class="h"><i>✳</i>Claude</div><p id="pt"></p><div id="snd">↑</div></div>
+<div class="stamp" id="st1">THAT ONE ✓</div><div id="bub">“just a little off…”<i id="strike"></i></div>
+<div id="build">BUILD</div><div id="bar"><b>you</b><span id="bt"></span><u>↑</u></div>
+<div id="fr"></div><div id="fg"></div><div id="day">DAY 4 OF 8</div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},ein=x=>{x=cl(x);return x*x*x};
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let W;const PROMPT='Make an app where I try on haircuts with one tap, then show my barber exactly what to cut.';
+$('xs').innerHTML=[[30,640],[1030,420],[20,1290],[1034,1180],[60,1800],[990,1770]].map(([x,y])=>`<span class="x" style="left:${x}px;top:${y}px">×</span>`).join('');
+// scenes of the real tool: [start, script] ; local time = t - start
+const SC=[
+ [0,{prev:'bowl',pc:'brown',cur:'mohawk',cc:'pink',at:-.22,noOld:true,phase:.2,enter:[0,0],scroll:[[.62,0],[.98,0],[1.36,125]],out:.5,
+   taps:[{at:-.25,k:'mohawk',dir:1},{at:.5,k:'curly',dir:-1},{at:.92,k:'mullet',dir:1},{at:1.46,k:'fade',dir:-1}]}],
+ [2.9,{cur:'fade',cc:'black',noOld:true,phase:3,look:1,scroll:[[0,125],[.1,125]],taps:[{at:99,k:'slick'}]}],
+ [4.95,{cur:'fade',cc:'black',noOld:true,phase:5,scroll:[[0,125],[.1,125],[.3,262]],enter:[60,120],out:.5,s0:.15,sd:.45,sg:1.6,
+   taps:[{at:.5,k:'curtains',dir:1},{at:1.2,k:'slick',dir:-1},{at:1.85,col:'copper'},{at:2.5,go:1}]}],
+ [10.3,{prev:'slick',pc:'copper',cur:'bowl',cc:'brown',at:-9,noOld:true,phase:10,scroll:[[0,0],[.1,0]],out:.2,taps:[{at:.5,k:'curly',dir:-1},{at:1.1,k:'mullet',dir:1},{at:1.7,k:'bowl',dir:-1},{at:2.65,k:'mohawk',dir:1}]}]
+];
+// phone pose keys: t,x(center),y(top),scale,rx,ry,rz
+const P=[[0,540,392,2.0,4,-15,-2.2],[1.5,540,392,2.04,2,-3,0],[2.75,540,384,2.09,0,5,.6],[3.08,560,935,1.7,8,-20,3],[4.75,550,915,1.76,6,-12,2],[5.05,540,388,2.08,0,12,-1],[6.9,540,380,2.13,0,-7,.5],[7.4,540,376,2.13,0,-3,0],[7.75,540,392,1.98,3,11,-1],[9.0,540,384,2.04,0,2,0],[10.15,540,376,2.08,0,-5,.4],[10.5,540,930,1.98,6,10,-1.5],[12.86,540,900,2.0,3,-8,1],[13.2,540,392,2.0,4,-15,-2.2]];
+function pose(t){let i=1;while(i<P.length-1&&P[i][0]<t)i++;const a=P[i-1],b=P[i],k=(b[0]-a[0]<.45)?eio((t-a[0])/(b[0]-a[0])):(u=>u*u*(3-2*u)*.35+u*.65)(cl((t-a[0])/(b[0]-a[0])));return a.map((v,j)=>v+(b[j]-v)*k)}
+// captions [text, style, x, y, size, t0, scene]
+let CAPS,CW=[[0,2.86],[2.86,4.98],[4.98,7.42],[7.42,10.2],[10.3,13.02]];
+function mkCaps(){const a=W.L1,b=W.L2,c=W.L3,d=W.L4,e=W.L5;CAPS=[
+ ['This app shows you',' ',60,62,74,-1,0],['the haircut','s',56,140,124,a.the,0],['before you get it.',' ',60,278,80,a.before,0],
+ ['I typed',' ',60,150,108,b.I,1],['one message.','s',56,262,136,b.one,1],
+ ['Tap a style.',' ',60,120,104,c.Tap,2],['It’s on your head.','s',56,232,108,c.its,2],
+ ['Your barber gets',' ',60,120,88,d.your,3],['the exact numbers.','s',56,222,108,d.exact-.1,3],
+ ['Comment','s',60,112,146,e.Comment-.1,4],['+ what I should make next.',' ',60,640,66,e.and,4]];
+ $('caps').innerHTML=CAPS.map((c,i)=>`<div class="w ${c[1]}" id="w${i}" style="left:${c[2]}px;top:${c[3]}px;font-size:${c[4]}px;white-space:pre">${[...c[0]].map(ch=>`<span style="display:inline-block;white-space:pre">${ch}</span>`).join('')}</div>`).join('')}
+function caps(t){CAPS.forEach((c,i)=>{const e=$('w'+i),[s0,s1]=CW[c[6]];const on=t>=s0-.02&&t<s1+.12&&t>=c[5]-.06;e.style.display=on?'block':'none';if(!on)return;
+ const out=c[6]==4?ein((t-s1+.16)/.2):ein((t-s1+.12)/.2);e.style.opacity=1-out;e.style.transform=`translate(${c[6]==4?0:-out*140}px,${c[6]==4?-out*420:0}px)`;
+ [...e.children].forEach((sp,j)=>{const k=ease((t-(c[5]-.06)-j*.011)/.2);sp.style.opacity=k;sp.style.transform=`translateY(${(1-k)*46}px)`;sp.style.filter=k<.95?`blur(${(1-k)*7}px)`:'none'})})}
+function rnd(i){const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)}
+window.frameAt=function(t){
+ const A=$('app').contentWindow;let si=0;while(si<SC.length-1&&t>=SC[si+1][0])si++;
+ const [s0,sc]=SC[si],lt=t-s0;A.record(sc,lt);
+ const p=pose(t),sh=imp(t);const py=p[2]+Math.sin(t*2.3)*5+sh*12;
+ $('phone').style.transform=`translate(${p[1]-212}px,${py}px) scale(${p[3]}) rotateX(${p[4]}deg) rotateY(${p[5]}deg) rotateZ(${p[6]+sh*.7}deg)`;
+ const back2=t>2.8&&t<5.05?Math.min(eio((t-2.8)/.3),1-eio((t-4.72)/.3)):0;
+ $('phone').style.filter=back2>.01?`brightness(${1-.06*back2})`:'none';
+ $('gl').style.left=((t*.55)%1.6*130-40)+'%';
+ $('bg').style.transform=`translate(${Math.sin(t*.8)*12}px,${-((t*14)%44)}px)`;
+ // old haircut flies out of the phone toward the camera + clippings burst
+ let ov='',bt='';const S=.0+p[3]*.93*1.1;const hx=p[1],hy=py+(12+52+205)*p[3];let prev=sc.cur0||null;
+ let cur={k:sc.prev&&si==0?sc.prev:sc.cur,c:sc.prev&&si==0?sc.pc:sc.cc};
+ sc.taps.forEach((tp,i)=>{if(!tp.k&&!tp.col)return;if(tp.col){const d=lt-tp.at;if(d>0&&d<.5)bt+=burst(hx,hy-110*p[3],d,A.COL_(tp.col),i+si*9,p[3]*.9,12);cur={...cur,c:tp.col};return}
+  const d=lt-tp.at-.02;if(d>0&&d<.62){const q=d/.62,dir=tp.dir||1;const x=hx+dir*(430*q+430*q*q),y=hy-60-1150*q+1150*q*q,sc2=S*(1+.85*q);
+   ov+=`<g opacity="${1-cl((q-.82)/.18)}" transform="translate(${x} ${y}) rotate(${dir*q*170}) scale(${sc2}) translate(-200 -150)">${A.hairSvg_(cur.k,cur.c).join('')}</g>`}
+  const d2=lt-tp.at-.2;if(d2>0&&d2<.75)bt+=burst(hx,hy-110*p[3],d2,A.COL_(cur.c),i+si*9,p[3]);
+  cur={k:tp.k,c:A.HAIRC_(tp.k)}});
+ $('over').innerHTML=ov;$('bits').innerHTML=bt;
+ caps(t);
+ // stamp
+ const T1=1.86;stamp($('st1'),t,T1,2.78,392,1098,-7);
+ // prompt card
+ const ak=ease((t-2.86)/.34),ao=ein((t-4.7)/.26);const a=$('ask');a.style.display=t>2.84&&t<4.98?'block':'none';
+ a.style.transform=`translate(${(1-ak)*1150}px,${420+ao*640+Math.sin(t*2)*5}px) rotate(${-2.2+(1-ak)*9}deg) scale(${1-.9*ao})`;a.style.opacity=1-cl((ao-.7)/.3);
+ const n=Math.round(PROMPT.length*cl((t-3.0)/1.15));$('pt').textContent=PROMPT.slice(0,n)+(n<PROMPT.length?'|':'');
+ $('snd').style.transform=`scale(${t>4.5&&t<4.6?.8:n<PROMPT.length?.9:1+.06*Math.sin(t*14)})`;
+ // bubble
+ const b=$('bub');const bk=back((t-7.78)/.3),bo=ein((t-9.72)/.24);b.style.display=t>7.78&&t<9.98?'block':'none';b.style.left='556px';b.style.top='590px';b.style.transform=`scale(${Math.max(.05,bk)}) rotate(${5+bo*20}deg) translateX(${bo*700}px)`;b.style.transformOrigin='20% 100%';b.style.opacity=1-cl((bo-.8)/.2);
+ $('strike').style.width=ease((t-W.L4.exact-.02)/.22)*90+'%';
+ // cta
+ const T5=W.L5.BUILD-.12,ck=back((t-T5)/.3),co=ein((t-12.86)/.2);const B=$('build');B.style.display=t>T5?'block':'none';B.style.transform=`translateY(${-co*700}px) scale(${Math.max(.05,ck)*(1+.022*Math.sin((t-T5)*7))}) rotate(-2.5deg)`;B.style.opacity=1-co;
+ const bk2=ease((t-11.15)/.3);const R=$('bar');R.style.display=t>11.15?'block':'none';R.style.opacity=bk2*(1-co);R.style.transform=`translateY(${(1-bk2)*60-co*900}px)`;
+ const msg='BUILD a workout tracker';const m=Math.round(msg.length*cl((t-11.4)/.85));$('bt').textContent=m?msg.slice(0,m)+(m<msg.length?'|':''):'Add a comment…';$('bt').style.color=m?'#17130f':'#968c80';
+ // finger on prompt send / comment send
+ let f=null;if(t>4.05&&t<4.85)f=[4.5,921,848];if(t>11.9&&t<12.9)f=[12.42,966,803];
+ if(f){const k=ease((t-f[0]+.42)/.4),o=1-cl((t-f[0]-.22)/.12);const x=f[1]+(1-k)*150,y=f[2]+(1-k)*210;const g=$('fg');g.style.opacity=cl((t-f[0]+.42)/.1)*o;g.style.left=x-44+'px';g.style.top=y-44+'px';g.style.transform=`scale(${Math.abs(t-f[0]-.03)<.05?.78:1})`;
+  const q=(t-f[0])/.4,r=$('fr');if(q>0&&q<1){const s=60+q*190;r.style.opacity=1-q;r.style.width=r.style.height=s+'px';r.style.left=f[1]-s/2+'px';r.style.top=f[2]-s/2+'px'}else r.style.opacity=0}else{$('fg').style.opacity=0;$('fr').style.opacity=0}
+ $('day').style.opacity=1;
+};
+function imp(t){let v=0;SC.forEach(([s,sc])=>sc.taps.forEach(p=>{const d=t-s-p.at-.23;if(p.k&&d>0&&d<.4&&t<(s==0?2.8:99))v+=Math.exp(-d*13)*Math.sin(d*36)}));const d=t-2.02;if(d>0&&d<.4)v+=Math.exp(-d*13)*Math.sin(d*36)*1.3;return v}
+function burst(x,y,d,c,seed,S,N=22){let o='';for(let i=0;i<N;i++){const a=-Math.PI*(-.12+1.24*(i+rnd(seed*50+i))/N),v=300+rnd(seed*50+i+.5)*460,g=1-Math.exp(-6*d);const px=x+Math.cos(a)*(120*S+v*g),py=y+Math.sin(a)*(70*S+v*.6*g)+1500*d*d;const r=rnd(i+seed)*360+d*500,s=.8+rnd(i*3+seed)*.9;
+  o+=`<path transform="translate(${px} ${py}) rotate(${r}) scale(${s*1.25})" opacity="${1-cl((d-.4)/.3)}" d="M-16 6Q0 -14 16 4" stroke="#17130f" stroke-width="13" stroke-linecap="round" fill="none"/><path transform="translate(${px} ${py}) rotate(${r}) scale(${s*1.25})" opacity="${1-cl((d-.4)/.3)}" d="M-16 6Q0 -14 16 4" stroke="${c}" stroke-width="7" stroke-linecap="round" fill="none"/>`}return o}
+function stamp(e,t,a,b,x,y,r){const k=cl((t-a)/.15);e.style.display=t>a&&t<b+.1?'block':'none';e.style.left=x+'px';e.style.top=y+'px';const o=ein((t-b+.08)/.16);e.style.opacity=Math.min(1,k*2)*(1-o);e.style.transform=`rotate(${r}deg) scale(${(2-1*k*k)*(1+.2*o)})`;e.style.filter=k<1?`blur(${(1-k)*6}px)`:'none'}
+window.ready=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r)).then(()=>fetch('vo/words.json')).then(r=>r.json()).then(j=>{W=j;mkCaps();const A=$('app').contentWindow;A.eval('window.hairSvg_=hairSvg;window.COL_=c=>COL[c][0];window.HAIRC_=k=>HAIR[k].c');frameAt(0);return true});
+</script>

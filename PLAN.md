@@ -30,7 +30,7 @@ After day 8: continue "You asked, Claude built it" with viewer ideas (comments w
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
 
 ## Performance log (Windsor.ai, read before writing the hook)
-Numbers from the Windsor.ai connector (last refreshed 2026-12-11). Each daily run adds yesterday's reel here before making a new one.
+Numbers from the Windsor.ai connector (last refreshed 2026-12-15). Each daily run adds yesterday's reel here before making a new one.
 Windsor account IDs — just.prompt_it: Instagram `17841452924754364`, TikTok `_000ykVmV_-v3AoSZ6x4EYgc3AzhlQ89flVD`, YouTube `173915` (justpit123@gmail.com). (@whatif_daily3d: Instagram `17841450745713916`, TikTok `_000lbsYIZLocjQK6K0iZ8Ohb89a81BhvowH`, YouTube `173904` — not this account, ignore for just.prompt_it.)
 
 | Posted | Reel | TikTok views / avg watch / full-watch | IG views / skip <3s / avg watch | Lesson |
@@ -38,9 +38,9 @@ Windsor account IDs — just.prompt_it: Instagram `17841452924754364`, TikTok `_
 | 2026-12-07 | Barber shop website (26.7 s) | 500 / 4.9 s / 0.4% | 159 / 76% / 5.3 s | Opened on text, not on the result. 3 in 4 swipe away before 3 s. |
 | 2026-12-08 | Series trailer (23.4 s) | 476 / 2.4 s / 0.8% | 109 / 75% / 5.7 s | List/announcement hook held people least (2.4 s on TikTok); IG skip 75%. Don't open on a list. |
 | 2026-12-09 18:00 | Moon reel tutorial, extra (52.9 s) | 474 / 4.9 s / 1.3% | 89 / 79% / 3.5 s | "How I made it" about AI/me: worst IG skip (79%) and shortest IG watch. Keep reels ~20 s and about the viewer's shop. |
-| 2026-12-09 20:00 | Day 1 loyalty card (24.6 s) | 479 / 4.9 s / 3.1% | 126 / **52%** / **6.3 s** | Frame 0 = real tool + tap WORKS: IG skip fell from 75–79% to 52% (beat the 60% target), best IG watch time and best TikTok full-watch (3.1%). But TikTok avg watch stuck at 4.9 s: people leave right after the hook, when the reel slows into the 3.6 s paper-card pain beat. Keep the pain beat short and keep the tool on screen. |
-| 2026-12-10 20:00 | Day 2 no-show fixer (23.5 s, narrator) | 470 / 4.4 s / 1.9% | 116 / 62% / **6.7 s** | Skip got WORSE than Day 1 (62% vs 52%) and TikTok avg fell to 4.4 s. Frame 0 was a dense list of small booking rows: the "event" (one row turning red) was too small to read in half a second. The shorter pain beat did help after 3 s (best IG watch time, 6.7 s). Lesson: frame 0 needs ONE big, instantly readable object + a big physical event (Day 1's single stamp card beat Day 2's list). |
-| 2026-12-11 20:00 | Day 3 earnings tracker (24.5 s, conversation) | – | – | Fix from Day 2: one huge number on frame 0 that races and locks, plus real paper receipts flying into the tool. Check tomorrow against 52% IG skip / 4.9 s TikTok avg watch. |
+| 2026-12-09 20:00 | Day 1 loyalty card (24.6 s) | 498 / 5.0 s / 3.3% | 126 / **52%** / **6.3 s** | Frame 0 = real tool + tap WORKS: IG skip fell from 75–79% to 52% (beat the 60% target), best IG watch time and best TikTok full-watch (3.1%). But TikTok avg watch stuck at 4.9 s: people leave right after the hook, when the reel slows into the 3.6 s paper-card pain beat. Keep the pain beat short and keep the tool on screen. |
+| 2026-12-10 20:00 | Day 2 no-show fixer (23.5 s, narrator) | 477 / 4.4 s / 1.9% | 116 / 62% / **6.7 s** | Skip got WORSE than Day 1 (62% vs 52%) and TikTok avg fell to 4.4 s. Frame 0 was a dense list of small booking rows: the "event" (one row turning red) was too small to read in half a second. The shorter pain beat did help after 3 s (best IG watch time, 6.7 s). Lesson: frame 0 needs ONE big, instantly readable object + a big physical event (Day 1's single stamp card beat Day 2's list). |
+| 2026-12-11 20:00 | Day 3 earnings tracker (24.5 s, conversation) | 439 / 3.0 s / 1.1% | 135 / 52% / **7.5 s** | Split result: best IG watch time so far (7.5 s) and IG skip tied with Day 1 (52%), but TikTok avg fell to 3.0 s. "Barbers: what did you make this week?" is a question to one trade, so TikTok's broad audience swiped. One big object on frame 0 works; the opener must be for anyone. |
 
 **Update (2026-12-11):** Day 2 (narrator, dense list on frame 0) lost on the first 3 s: IG skip 62% vs Day 1's 52%. Both barber reels with a single big object on frame 0 (Day 1 card, Day 3 number) are the pattern to keep. Keep the short pain beat (it lifted IG watch to 6.7 s). Still unbeaten: IG skip 52% and TikTok avg watch 4.9 s.
 
@@ -64,6 +64,13 @@ Every reel must match or beat the series trailer (`videos/2026-12-08-series-trai
 - **Check like a viewer**: before posting, render contact sheets at 10–15 fps across the hook (0–3.5 s), every scene change and the ending, and look at them. Fix anything that jumps, overlaps, clips, or looks unfinished, and re-render. Repeat until clean. Spending more time or tokens on this is expected.
 
 ## The hook (first 3 seconds) — the most important part of every reel
+
+### NEW DIRECTION (set by the user on 11 Dec 2026; overrides anything older in this file that disagrees)
+Every reel so far got ~470 TikTok views and stalled because viewers leave after 2–5 s of a ~24 s video. From now on:
+- **Frame 0 = the finished result, big and moving**: the phone screen with the tool already working and its payoff happening. No "Barbers:" opener, no title card, no list, no build-up before the payoff.
+- **Short: 10–15 s total.** Hook result 0–2 s, one-line "I typed one message" + the prompt 2–5 s, quick proof 5–12 s, end on the CTA. Cut everything else.
+- **Broad appeal**: frame the hook for anyone ("I made an app that ___ with one message" / "This app ___"). The barbershop stays in the visuals and caption. "Day X of 8" small, never in the hook.
+- **Goal to beat**: TikTok average watch time above 6 s and full-watch rate above 10%.
 
 Vibe: punchy, confident, a bit cheeky. Barber-shop problem first, then the fix lands fast. Same cream paper + hard-shadow sticker look as the example reels the user liked; something physical happens to an object on screen.
 

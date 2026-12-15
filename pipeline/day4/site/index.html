@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blade & Brush · Try a cut</title>
+<style>
+:root{--ink:#17130f;--cream:#f4ece0;--paper:#fbf7f0;--brass:#c89b4a;--muted:#8a7d6c;--red:#e2483a;--green:#2eaa50;--line:#e5dacb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:400px;height:640px;overflow:hidden;margin:0 auto}
+body{font-family:"Inter Display","Inter",system-ui,sans-serif;background:var(--paper);color:var(--ink);position:relative;user-select:none}
+.serif{font-family:"Lora",Georgia,serif;font-style:italic;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;height:48px;padding:6px 18px 0}
+.brand{font-weight:900;font-size:17px;letter-spacing:.6px}.brand span{color:var(--brass)}
+.name{font-weight:900;font-size:15px;background:var(--ink);color:var(--cream);border-radius:20px;padding:7px 14px;min-width:108px;text-align:center}
+#stage{position:relative;margin:4px 14px 0;height:372px;border-radius:26px;background:#f0c987;border:3px solid var(--ink);overflow:hidden}
+#stage .rays{position:absolute;left:50%;top:52%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(#f5d69c 0 10deg,#eec17a 10deg 20deg)}
+#face{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.row{position:relative;margin:12px 0 0;height:94px;overflow:hidden}
+#chips{position:absolute;left:14px;top:2px;display:flex;gap:8px}
+.chip{width:82px;height:86px;border-radius:18px;background:#fff;border:3px solid var(--ink);text-align:center;font-size:12px;font-weight:900;position:relative;cursor:pointer;flex:none}
+.chip svg{width:62px;height:58px;display:block;margin:2px auto 0}
+.chip.on{background:var(--green);color:#fff}
+#cols{display:flex;align-items:center;gap:11px;margin:8px 18px 0;height:44px}
+#cols .lb{font-size:12px;font-weight:900;color:var(--muted);margin-right:2px;letter-spacing:.4px}
+.dot{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);cursor:pointer}
+.dot.on{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--green)}
+#go{margin:9px 14px 0;height:44px;border-radius:22px;background:var(--ink);color:#fff;font-weight:900;font-size:19px;display:grid;place-items:center;cursor:pointer}
+#sheet{position:absolute;left:0;right:0;top:0;height:640px;background:var(--paper);color:var(--ink);border-top:4px solid var(--ink);transform:translateY(105%);padding:16px 18px;z-index:10}
+#sheet .hd{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:900}
+#sheet .hd i{font-style:normal;background:var(--brass);color:var(--ink);border-radius:14px;padding:6px 12px;font-size:13px}
+#sheet h2{font-size:40px;font-weight:900;line-height:1.02;margin:12px 0 8px}
+#sheet .pic{height:196px;border-radius:22px;border:3px solid var(--ink);background:#f0c987;position:relative;overflow:hidden}
+#sheet .pic svg{position:absolute;left:50%;top:-4px;width:226px;height:226px;margin-left:-113px}
+.spec{display:flex;justify-content:space-between;align-items:center;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:18px;height:66px;margin-top:8px;padding:0 16px}
+.spec span{font-size:18px;font-weight:900;color:#17130f}.spec b{font-size:42px;font-weight:900;color:var(--red);letter-spacing:-1px}
+.spec b em{font-style:normal;font-size:22px;color:var(--ink);margin-left:6px;letter-spacing:0}
+#send{margin-top:12px;height:50px;border-radius:25px;background:var(--green);color:#fff;font-weight:900;font-size:19px;display:grid;place-items:center}
+#tap,#rip{position:absolute;border-radius:50%;pointer-events:none;opacity:0;z-index:50}
+#tap{width:58px;height:58px;background:rgba(255,255,255,.93);border:3px solid var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#rip{border:6px solid var(--red)}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">BLADE <span>&</span> BRUSH</div><div class="name" id="nm">Mohawk</div></div>
+<div id="stage"><div class="rays" id="rays"></div><svg id="face" viewBox="0 0 400 400"></svg><div id="flash"></div></div>
+<div class="row"><div id="chips"></div></div>
+<div id="cols"><span class="lb">Colour</span></div>
+<div id="go">Show my barber →</div>
+<div id="sheet"><div class="hd"><span>For your barber</span><i>Blade & Brush</i></div><h2 id="shn"></h2><div class="pic"><svg id="shf" viewBox="40 30 320 320"></svg></div><div id="specs"></div><div id="send">✓ Show this in the chair</div></div>
+<div id="rip"></div><div id="tap"></div>
+<script>
+const $=i=>document.getElementById(i);
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const INK='#17130f';
+const COL={black:['#2b2522','#4a403a'],brown:['#6e4526','#8d5d37'],copper:['#d0602a','#ef8a4c'],blond:['#e9bd55','#f8dc8c'],pink:['#ef6a9a','#ffa2c2']};
+const HEAD='M129 190C124 122 158 92 200 92C242 92 276 122 271 190C271 246 262 276 240 299C225 314 212 319 200 319C188 319 175 314 160 299C138 276 129 246 129 190Z';
+// ---- hair: each returns [behind-head, on-head] SVG
+const S=(d,c,w=6)=>`<path d="${d}" fill="${c}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const L=(d,c,w=5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+let uid=0;
+function sides(c,top=.85,y0=120,y1=212){const g='g'+(uid++);return `<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="${y0}" x2="0" y2="${y1}"><stop offset="0" stop-color="${c}" stop-opacity="${top}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>
+ <path d="M131 214C122 122 158 94 200 94C242 94 278 122 269 214L259 200C258 178 256 160 248 146C226 134 174 134 152 146C144 160 142 178 141 200Z" fill="url(#${g})"/>`}
+function cloud(cs,c,hi){return cs.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r+5}" fill="${INK}"/>`).join('')+cs.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('')+cs.map(([x,y,r])=>L(`M${x-r*.5} ${y+r*.1}A${r*.52} ${r*.52} 0 0 1 ${x+r*.35} ${y-r*.38}`,hi,4.5)).join('')}
+const HAIR={
+ bowl:{n:'Bowl cut',c:'brown',sp:[['Top','9','cm'],['Sides','one line',''],['Fringe','straight','']],
+  f:(c,h)=>['',S('M116 206C104 112 144 62 200 62C256 62 296 112 284 206C284 212 278 214 272 212L268 172C226 184 174 184 132 172L128 212C122 214 116 212 116 206Z',c)+L('M140 130C150 100 172 84 200 82',h,8)+L('M160 168C158 140 168 112 186 96',h,4)+L('M200 172C200 142 202 118 206 98',h,4)+L('M240 168C242 140 234 112 220 96',h,4)]},
+ curly:{n:'Curly top',c:'black',sp:[['Top','10','cm'],['Sides','1.5 → 3',''],['Shape','round','']],
+  f:(c,h)=>[cloud([[112,176,27],[288,176,27],[104,134,32],[296,134,32],[122,90,36],[278,90,36],[160,58,38],[240,58,38],[200,46,38],[200,90,60]],c,h),cloud([[144,128,21],[256,128,21],[172,114,23],[228,114,23],[200,112,24]],c,h)]},
+ mohawk:{n:'Mohawk',c:'pink',sp:[['Top','14','cm'],['Sides','0','skin'],['Finish','spikes','']],
+  f:(c,h)=>['',sides('#3a302a',.5,110,190)+S('M168 142C158 118 152 92 136 62C150 64 160 68 168 76C166 50 164 32 160 10C176 20 186 34 192 50C194 28 198 10 206 -8C214 12 218 28 219 48C228 32 238 22 254 12C248 34 244 54 240 76C248 68 256 66 270 66C254 92 244 118 232 142C222 130 212 126 200 126C188 126 178 130 168 142Z',c)+L('M176 116C172 88 174 66 172 46',h,7)+L('M200 112C198 78 202 52 206 24',h,7)+L('M224 116C228 88 230 66 236 46',h,7)]},
+ fade:{n:'Skin fade',c:'black',sp:[['Top','5','cm'],['Sides','0 → 1.5',''],['Beard','line up','']],
+  f:(c,h)=>['',sides(c,.8,120,214)+S('M140 150C124 112 138 78 166 70C172 54 196 52 206 62C220 46 250 54 252 70C276 78 280 116 260 150C256 138 250 134 244 130C238 140 228 142 222 134C214 146 200 146 194 135C184 146 172 144 168 133C158 138 146 140 140 150Z',c)+L('M158 120C154 100 162 90 174 84',h,6)+L('M188 120C184 98 194 84 208 78',h,6)+L('M222 118C222 98 230 88 242 82',h,6)+L('M246 116C248 104 252 100 258 96',h,5)]},
+ mullet:{n:'Mullet',c:'blond',sp:[['Top','6','cm'],['Sides','3','tight'],['Back','16','cm']],
+  f:(c,h)=>[S('M126 150C104 210 112 262 88 318C104 322 118 318 126 310C126 324 122 334 116 344C140 344 158 332 166 318L234 318C242 332 260 344 284 344C278 334 274 324 274 310C282 318 296 322 312 318C288 262 296 210 274 150Z',c)+L('M112 300C122 270 122 240 124 214',h,6)+L('M288 300C278 270 278 240 276 214',h,6),
+   S('M126 178C112 110 150 66 202 66C254 66 288 110 274 178L262 152C258 160 250 162 244 154C238 166 226 166 220 154C212 168 198 168 192 154C184 166 172 166 166 154C160 162 148 162 142 152Z',c)+L('M148 130C152 106 170 92 188 88',h,7)+L('M208 140C206 116 212 100 224 92',h,5)+L('M176 142C172 122 178 108 186 102',h,5)]},
+ slick:{n:'Slick back',c:'black',sp:[['Top','9','cm'],['Sides','1.5','mm'],['Fade height','3','cm']],
+  f:(c,h)=>['',sides(c,.9,120,216)+S('M138 152C128 118 120 74 158 52C198 28 262 36 278 74C288 100 276 130 264 152C258 132 248 122 232 120C204 126 170 124 152 130C144 136 140 144 138 152Z',c)+L('M152 112C148 86 172 66 206 60',h,8)+L('M174 108C174 88 200 76 234 74',h,6)+L('M204 106C212 92 236 88 258 92',h,5)]},
+ curtains:{n:'Curtains',c:'brown',sp:[['Top','14','cm'],['Sides','scissor',''],['Parting','middle','']],
+  f:(c,h)=>[S('M122 150C104 190 106 226 112 246L288 246C294 226 296 190 278 150Z',c),
+   S('M200 84C176 112 160 150 152 204C146 222 132 232 112 234C100 170 108 70 200 64C292 70 300 170 288 234C268 232 254 222 248 204C240 150 224 112 200 84Z',c)+L('M126 206C124 150 140 112 180 86',h,7)+L('M274 206C276 150 260 112 220 86',h,7)]},
+ buzz:{n:'Buzz cut',c:'black',sp:[['Top','3','mm'],['Sides','1.5','mm'],['Line','sharp','']],
+  f:(c,h)=>['',`<path d="M129 200C120 120 158 88 200 88C242 88 280 120 271 200L261 196C261 182 259 172 252 166C256 152 250 140 238 137C216 131 184 131 162 137C150 140 144 152 148 166C141 172 139 182 139 196Z" fill="${c}" opacity=".88" stroke="${INK}" stroke-width="4"/>`+Array.from({length:46},(_,i)=>{const a=(i*137.5)%360,r=(i/46);const x=200+Math.cos(i*2.4)*56*Math.sqrt(r),y=119+Math.sin(i*2.4)*20*Math.sqrt(r);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.8" fill="${h}"/>`}).join('')]}
+};
+const ORDER=['bowl','mohawk','curly','mullet','fade','slick','curtains','buzz'];
+const hairSvg=(k,c)=>HAIR[k].f(...COL[c]);
+// ---- face
+const SK='#e3a57a',SKD='#c98659';
+function face(o){ // o: hairs:[{k,c,tf,op}], eye(look y), open(mouth 0..1), blink, bob
+ const b=o.hairs.map(h=>`<g transform="${h.tf}" opacity="${h.op??1}">${hairSvg(h.k,h.c)[0]}</g>`).join('');
+ const f=o.hairs.map(h=>`<g transform="${h.tf}" opacity="${h.op??1}">${hairSvg(h.k,h.c)[1]}</g>`).join('');
+ const ey=o.eye||0,op=o.open||0,bl=o.blink||1,up=o.brow||0;
+ const eye=x=>`<g transform="translate(${x} 206) scale(1 ${bl})"><ellipse rx="15" ry="${15+op*3}" fill="#fff" stroke="${INK}" stroke-width="4.5"/><circle cy="${ey}" cx="${o.ex||0}" r="7.5" fill="${INK}"/><circle cy="${ey-3}" cx="${(o.ex||0)+2.5}" r="2.4" fill="#fff"/></g>`;
+ return `${b}
+ <path d="M172 290L172 350C172 366 228 366 228 350L228 290Z" fill="${SKD}" stroke="${INK}" stroke-width="6"/>
+ <path d="M-10 420C0 366 70 344 152 336C166 360 234 360 248 336C330 344 400 366 410 420Z" fill="#26211d" stroke="${INK}" stroke-width="6"/>
+ <path d="M84 350L70 420M120 342L112 420M280 342L288 420M316 350L330 420" stroke="#c89b4a" stroke-width="5" fill="none"/>
+ <path d="M150 336C164 362 236 362 250 336" fill="none" stroke="#f4ece0" stroke-width="11" stroke-linecap="round"/>
+ <g transform="rotate(${o.rot||0} 200 320)">
+ <ellipse cx="126" cy="212" rx="15" ry="22" fill="${SK}" stroke="${INK}" stroke-width="6"/><ellipse cx="274" cy="212" rx="15" ry="22" fill="${SK}" stroke="${INK}" stroke-width="6"/>
+ <path d="${HEAD}" fill="${SK}" stroke="${INK}" stroke-width="6"/>
+ <ellipse cx="156" cy="244" rx="14" ry="8" fill="#e2785a" opacity=".5"/><ellipse cx="244" cy="244" rx="14" ry="8" fill="#e2785a" opacity=".5"/>
+ ${eye(169)}${eye(231)}
+ <path d="M151 ${182-up}Q168 ${172-up*1.5} 186 ${181-up}M214 ${181-up}Q232 ${172-up*1.5} 249 ${182-up}" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+ <path d="M200 212C197 226 190 236 193 242C197 247 204 247 208 243" fill="none" stroke="${SKD}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ ${op>.35?`<ellipse cx="200" cy="274" rx="${12+op*5}" ry="${6+op*13}" fill="#5c1d18" stroke="${INK}" stroke-width="5"/>`:`<path d="M170 264Q200 ${294} 230 264Q200 ${274} 170 264Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`}
+ ${f}</g>`}
+// ---- UI build
+$('chips').innerHTML=ORDER.map(k=>`<div class="chip" id="c_${k}"><svg viewBox="70 -6 260 260">${mini(k)}</svg>${HAIR[k].n}</div>`).join('');
+function mini(k){const[a,b]=hairSvg(k,HAIR[k].c);return a+`<path d="${HEAD}" fill="${SK}" stroke="${INK}" stroke-width="9"/>`+b}
+$('cols').insertAdjacentHTML('beforeend',Object.keys(COL).map(c=>`<div class="dot" id="d_${c}" style="background:${COL[c][0]}"></div>`).join(''));
+function center(el){const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+// ---- one render function drives both the live app and the recorder
+// s:{prev,pc,cur,cc,dt(sec since change),dir,scroll,sheet,t}
+const DROP=.2;
+function draw(s){
+ const dt=s.dt,k=cl(dt/DROP),land=dt-DROP;
+ const y=-190*(1-k*k), sq=land>0?Math.exp(-land*11)*Math.sin(land*34)*.16:0;
+ const hairs=[];
+ if(s.prev&&dt<.45&&!s.noOld){const q=dt/.45,d=s.dir||1;hairs.push({k:s.prev,c:s.pc,tf:`translate(${d*q*330} ${-230*q+250*q*q}) rotate(${d*q*130} 200 120)`})}
+ const recolor=s.recolor;
+ hairs.push({k:s.cur,c:s.cc,tf:recolor?`translate(200 150) scale(${1+sq*.6} ${1-sq*.6}) translate(-200 -150)`:`translate(200 ${150+y}) scale(${1+sq} ${1-sq}) translate(-200 -150)`});
+ const sur=land<.0?1:Math.exp(-land*5);
+ const bt=(s.t*.37)%1;
+ const sc=1.1;
+ $('face').innerHTML=`<g transform="translate(200 ${222+(land>0?Math.exp(-land*12)*9:0)}) scale(${sc}) translate(-200 -205) rotate(${Math.sin(s.t*2.4)*1.6} 200 330)">${face({hairs,eye:-6*sur+1-(s.look||0)*7,ex:Math.sin(s.t*1.9)*3*(1-sur),open:recolor?sur*.6:sur,brow:sur*9,blink:bt>.93?.15:1,rot:Math.sin(s.t*3.1)*1.5+(land>0?Math.exp(-land*8)*Math.sin(land*26)*4:0)})}</g>`;
+ $('rays').style.transform=`rotate(${s.t*14}deg) scale(1.3)`;
+ $('flash').style.opacity=land>0&&!recolor?.26*Math.exp(-land*18):0;
+ window.S_=s;$('nm').textContent=HAIR[k>.6||recolor?s.cur:(s.prev||s.cur)].n;
+ $('nm').style.transform=`scale(${land>0?1+.12*Math.exp(-land*9):1})`;
+ ORDER.forEach(o=>{const e=$('c_'+o);e.classList.toggle('on',o===s.cur);e.style.transform=o===s.cur&&!recolor?`scale(${1-.1*Math.exp(-dt*14)})`:'none'});
+ Object.keys(COL).forEach(c=>$('d_'+c).classList.toggle('on',c===s.cc));
+ $('chips').style.transform=`translateX(${-(s.scroll||0)}px)`;
+ const sh=s.sheet||0;$('sheet').style.transform=`translateY(${(1-sh)*105}%)`;
+ $('go').style.transform=`scale(${s.gopress?0.95:1})`;
+ if(sh>0){const sp=back(((s.st??9)-(s.sg||.85))/.3);$('send').style.opacity=cl(((s.st??9)-(s.sg||.85))/.08);$('send').style.transform=`scale(${.7+.3*sp})`;$('shn').textContent=HAIR[s.cur].n;$('shf').innerHTML=face({hairs:[{k:s.cur,c:s.cc,tf:''}],eye:1,ex:Math.sin(s.t*2)*3,blink:bt>.93?.15:1});
+  const st=s.st??9;$('specs').innerHTML=HAIR[s.cur].sp.map((r,i)=>{const p=back((st-(s.s0||.18)-i*(s.sd||.2))/.28);return `<div class="spec" style="opacity:${cl((st-(s.s0||.18)-i*(s.sd||.2))/.08)};transform:translateX(${(1-p)*120}px)"><span>${r[0]}</span><b>${r[1]}<em>${r[2]}</em></b></div>`}).join('')}
+}
+function finger(x,y,press,a,rip){const c=$('tap');c.style.opacity=a;c.style.left=x-29+'px';c.style.top=y-29+'px';c.style.transform=`scale(${press?.78:1})`;
+ const r=$('rip');if(rip&&rip.k>0&&rip.k<1){const s=34+rip.k*130;r.style.opacity=1-rip.k;r.style.width=r.style.height=s+'px';r.style.left=rip.x-s/2+'px';r.style.top=rip.y-s/2+'px'}else r.style.opacity=0}
+// ---- live app
+const A={prev:null,pc:null,cur:'mohawk',cc:'pink',at:-9,dir:1,scroll:0,sheet:0,recolor:false};let live=true,n=0;
+const now=()=>performance.now()/1000;
+function pick(k){if(k===A.cur)return;Object.assign(A,{prev:A.cur,pc:A.cc,cur:k,cc:HAIR[k].c,at:now(),dir:(n++%2)?1:-1,recolor:false})}
+ORDER.forEach(k=>$('c_'+k).onclick=()=>pick(k));
+Object.keys(COL).forEach(c=>$('d_'+c).onclick=()=>Object.assign(A,{cc:c,at:now(),recolor:true}));
+let open=false,opAt=0;$('go').onclick=()=>{open=true;opAt=now()};$('sheet').onclick=()=>{open=false};
+document.querySelector('.row').addEventListener('wheel',e=>{A.scroll=Math.max(0,Math.min(350,A.scroll+e.deltaX+e.deltaY))});
+let px=null;document.querySelector('.row').addEventListener('pointermove',e=>{if(e.buttons&&px!==null)A.scroll=Math.max(0,Math.min(350,A.scroll-(e.clientX-px)));px=e.clientX});
+(function loop(){if(live){const t=now();A.sheet+=((open?1:0)-A.sheet)*.18;if(!open&&A.sheet<.002)A.sheet=0;draw({...A,dt:t-A.at,t,st:t-opAt})}requestAnimationFrame(loop)})();
+// ---- recorder: same draw(), scripted taps. taps:[{at,k|col|go}] ; visible finger glides between them
+window.record=function(script,t){live=false;
+ let s={prev:script.prev,pc:script.pc,cur:script.cur,cc:script.cc,at:script.at??-9,dir:1,recolor:false},go=null;
+ const sc=(script.scroll||[[0,0]]);let scroll=sc[0][1];for(let i=1;i<sc.length;i++){const k=cl((t-sc[i-1][0])/(sc[i][0]-sc[i-1][0]));if(t>=sc[i-1][0])scroll=sc[i-1][1]+(sc[i][1]-sc[i-1][1])*(k*k*(3-2*k))}
+ let i=0;for(const p of script.taps){if(t>=p.at){if(p.k)s={...s,prev:s.cur,pc:s.cc,cur:p.k,cc:p.c||HAIR[p.k].c,at:p.at+.03,dir:p.dir||((i%2)?1:-1),recolor:false};if(p.col)s={...s,cc:p.col,at:p.at+.03,recolor:true};if(p.go)go=p.at;i++}}
+ const sh=go!==null?ease((t-go-.1)/.38):0;
+ draw({...s,dt:t-s.at,t:t+(script.phase||0),scroll,sheet:sh,st:go!==null?t-go-.15:0,gopress:go!==null&&t-go<.12,noOld:script.noOld,look:script.look,s0:script.s0,sd:script.sd,sg:script.sg});
+ const pos=p=>center(p.k?$('c_'+p.k):p.col?$('d_'+p.col):$('go'));
+ let P=script.taps,j=P.findIndex(p=>p.at>=t);let last=j<0?P[P.length-1]:P[j-1],nx=j<0?null:P[j],x,y,a=1;
+ const en=script.enter||[120,150];
+ if(nx){const[q,r]=pos(nx);const[x0,y0]=last?pos(last):[q+en[0],r+en[1]];const T0=last?last.at+.1:nx.at-.45;const k=cl((t-T0)/(nx.at-.04-T0)),e=k*k*(3-2*k);x=x0+(q-x0)*e;y=y0+(r-y0)*e-Math.sin(e*Math.PI)*(last?26:0);if(!last)a=cl((t-T0)/.1)}
+ else if(last){[x,y]=pos(last);const o=script.out??.35;const k=ease((t-last.at-o)/.4);x+=70*k;y+=110*k;a=1-cl((t-last.at-o-.1)/.25)}
+ if(sh>.02)a=Math.min(a,1-cl((t-go-.15)/.15));
+ const hit=last&&t-last.at<.45?last:null;let rp=null;if(hit){const[q,r]=pos(hit);rp={x:q,y:r,k:(t-hit.at)/.45}}
+ finger(x,y,(nx&&nx.at-t<.04)||(last&&t-last.at<.08),a,rp);
+};
+</script>
+</body>
+</html>
