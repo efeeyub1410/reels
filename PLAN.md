@@ -14,7 +14,7 @@ Each reel opens on a problem barbers know (pain first), then the one-message pro
 | 2 | No-show fixer: booking page with reminder + confirm/cancel | "Barbers: your empty chair now refills itself." — real tool on frame 0: tap "Can't make it", 3:00 row goes red, waitlist refills it green by 2.4 s | posted 2026-12-10 20:00 |
 | 3 | Weekly earnings tracker (tap a cut, cash/card/tips, real week by day) | "Barbers: what did you make this week?" — real tracker on frame 0, receipts sucked into it, tap → total races $1,205 → $1,240 and locks with COUNTED stamp at 1.2 s | posted 2026-12-11 20:00 |
 | 4 | "What cut do I want?" style picker (fade, taper, crop…) | "This app shows you the haircut before you get it." — frame 0: mohawk already landed, old bowl cut flying out of the phone; 4 cuts swap, THAT ONE stamp by 2.0 s | posted 2026-12-16 23:12 |
-| 5 | Price list on a QR code, with add-ons | "Your price list is a blurry photo on the wall." | todo |
+| 5 | Price list on a QR code, with add-ons | "This button makes your barber stop talking." (see "Next reel, ready to voice") | todo |
 | 6 | Walk-in queue screen ("You're #3, ~25 min") | "Walk-ins keep asking 'how long?'" | todo |
 | 7 | Tip page on a QR code at the mirror | "Nobody carries cash anymore — so no tips." | todo |
 | 8 | Review booster (5★ → Google, lower → private feedback) | "Happy customers never leave reviews." | todo |
@@ -24,6 +24,15 @@ After day 8: continue "You asked, Claude built it" with viewer ideas (comments w
 ## Ready, not posted
 If a reel is listed here when a run starts, post it as that day's reel instead of building a new one, then move it to the posted log.
 (nothing waiting)
+
+## Next reel, ready to voice (Day 5)
+Not made on 2026-12-17: ElevenLabs was out of credits (49 left, 278 needed; free plan, resets 2026-12-20). Nothing was posted that day. Check credits first, then build from this:
+- **Build:** price list that opens from a QR code; tap a cut and add-ons, the total adds itself up. One add-on is "No small talk +$10".
+- **Hook (picked from 3; the others were handwriting flying off a paper price list into an app, and a QR code bursting into a menu):** "This button makes your barber stop talking." For anyone who has sat in that chair, works on mute, and something to send a friend.
+- **Frame 0:** big phone, cartoon barber mid-sentence with speech bubbles, finger already on "No small talk +$10", a zip already closing across his mouth. Bubbles burst, zip locks ~0.5 s, total races up $10, he puffs his cheeks trying to talk, SILENCE stamp lands on "stop talking".
+- **Late second payoff (~9 s):** with each tap he talks more until bubbles cover the screen, then "No small talk" again and ALL sound cuts out for a beat. Loop: the zip bursts open into frame 0.
+- **Liam, one take:** `[excited] This button makes your barber stop talking. [long pause] [casual] I typed one message. [long pause] [upbeat] Scan it. Pick your cut. See the bill. [long pause] [deadpan] And ten dollars buys silence. [long pause] [excited] Comment BUILD, and tell me what to make next.`
+- **Prompt on screen:** "Make my barbershop price list an app that opens from a QR code. Add a button for no small talk."
 
 ## Posted log
 - 2026-12-16 — Day 4 of 8: cut picker (tap a style, change colour, exact numbers for the barber) — format: single narrator (Liam) — 13.2 s — videos/2026-12-15-day4-cut-picker.mp4 — made 2026-12-15, posted with shareNow at 23:12 (not 20:00: Buffer was on the wrong account until late evening; keep the late slot in mind when reading the numbers) on IG, TikTok, YouTube. First reel in the NEW DIRECTION (payoff on frame 0, 13 s, hook for anyone). Code: pipeline/day4/ (one 3D HTML scene with the real tool in an iframe, 8-sample motion blur; serve build dir on :8765, then build.sh). Target: TikTok avg watch > 6 s, full-watch > 10%.
@@ -35,7 +44,7 @@ If a reel is listed here when a run starts, post it as that day's reel instead o
 - 2026-12-07 — Barber shop website (Blade & Brush) — videos/2026-12-07-barber-site.mp4 — posted IG, TikTok, YouTube.
 
 ## Performance log (Windsor.ai, read before writing the hook)
-Numbers from the Windsor.ai connector (last refreshed 2026-12-16; nothing new posted since 11 Dec, so the lessons below are unchanged). Each daily run adds yesterday's reel here before making a new one.
+Numbers from the Windsor.ai connector (last refreshed 2026-12-17 18:30, about 19 h after Day 4 was posted). Each daily run adds yesterday's reel here before making a new one.
 Windsor account IDs — just.prompt_it: Instagram `17841452924754364`, TikTok `_000ykVmV_-v3AoSZ6x4EYgc3AzhlQ89flVD`, YouTube `173915` (justpit123@gmail.com). (@whatif_daily3d: Instagram `17841450745713916`, TikTok `_000lbsYIZLocjQK6K0iZ8Ohb89a81BhvowH`, YouTube `173904` — not this account, ignore for just.prompt_it.)
 
 | Posted | Reel | TikTok views / avg watch / full-watch | IG views / skip <3s / avg watch | Lesson |
@@ -43,9 +52,10 @@ Windsor account IDs — just.prompt_it: Instagram `17841452924754364`, TikTok `_
 | 2026-12-07 | Barber shop website (26.7 s) | 500 / 4.5 s / 0.4% | 159 / 76% / 5.3 s | Opened on text, not on the result. 3 in 4 swipe away before 3 s. |
 | 2026-12-08 | Series trailer (23.4 s) | 477 / 2.4 s / 0.8% | 109 / 75% / 5.7 s | List/announcement hook held people least (2.4 s on TikTok); IG skip 75%. Don't open on a list. |
 | 2026-12-09 18:00 | Moon reel tutorial, extra (52.9 s) | 475 / 4.9 s / 1.3% | 89 / 79% / 3.5 s | "How I made it" about AI/me: worst IG skip (79%) and shortest IG watch. Keep reels ~20 s and about the viewer's shop. |
-| 2026-12-09 20:00 | Day 1 loyalty card (24.6 s) | 504 / 5.1 s / 3.3% | 126 / **52%** / **6.3 s** | Frame 0 = real tool + tap WORKS: IG skip fell from 75–79% to 52% (beat the 60% target), best IG watch time and best TikTok full-watch (3.1%). But TikTok avg watch stuck at 4.9 s: people leave right after the hook, when the reel slows into the 3.6 s paper-card pain beat. Keep the pain beat short and keep the tool on screen. |
+| 2026-12-09 20:00 | Day 1 loyalty card (24.6 s) | 506 / 5.1 s / 3.3% | 126 / **52%** / **6.3 s** | Frame 0 = real tool + tap WORKS: IG skip fell from 75–79% to 52% (beat the 60% target), best IG watch time and best TikTok full-watch (3.1%). But TikTok avg watch stuck at 4.9 s: people leave right after the hook, when the reel slows into the 3.6 s paper-card pain beat. Keep the pain beat short and keep the tool on screen. |
 | 2026-12-10 20:00 | Day 2 no-show fixer (23.5 s, narrator) | 480 / 4.4 s / 1.9% | 116 / 62% / **6.7 s** | Skip got WORSE than Day 1 (62% vs 52%) and TikTok avg fell to 4.4 s. Frame 0 was a dense list of small booking rows: the "event" (one row turning red) was too small to read in half a second. The shorter pain beat did help after 3 s (best IG watch time, 6.7 s). Lesson: frame 0 needs ONE big, instantly readable object + a big physical event (Day 1's single stamp card beat Day 2's list). |
 | 2026-12-11 20:00 | Day 3 earnings tracker (24.5 s, conversation) | 440 / 3.0 s / 1.1% | 135 / 52% / **7.5 s** | Split result: best IG watch time so far (7.5 s) and IG skip tied with Day 1 (52%), but TikTok avg fell to 3.0 s. "Barbers: what did you make this week?" is a question to one trade, so TikTok's broad audience swiped. One big object on frame 0 works; the opener must be for anyone. |
+| 2026-12-16 23:12 | Day 4 cut picker (13.2 s, narrator, NEW DIRECTION) | 170 / 2.3 s / 2.3% (only ~19 h old) | 131 / **51.8%** / 4.8 s | Best IG skip so far by a hair, but the lowest TikTok avg watch of all (2.3 s; target was 6 s). Likely reasons (not proven; the late slot and small sample also matter): the story was finished at 2.0 s ("THAT ONE" stamp) and the rest repeated the same trick. Lesson: payoff on frame 0 AND something still unresolved, with a second, different payoff late in the reel. |
 
 **Update (2026-12-11):** Day 2 (narrator, dense list on frame 0) lost on the first 3 s: IG skip 62% vs Day 1's 52%. Both barber reels with a single big object on frame 0 (Day 1 card, Day 3 number) are the pattern to keep. Keep the short pain beat (it lifted IG watch to 6.7 s). Still unbeaten: IG skip 52% and TikTok avg watch 4.9 s.
 
